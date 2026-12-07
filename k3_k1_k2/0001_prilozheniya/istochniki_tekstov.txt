@@ -1,0 +1,15 @@
+# Полные тексты для строк «Проверено по: текст» (ключ и адрес). Команда: node check.mjs fetch-list istochniki_tekstov.txt
+Sehyr2021 https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7977685/fullTextXML
+Lanza2026 https://aclanthology.org/2026.wslp-1.10.pdf
+Roh2024 http://www.lrec-conf.org/proceedings/lrec-coling-2024/signlang/pdf/2024.signlang-1.36.pdf
+Kezar2025 https://arxiv.org/pdf/2509.04745
+Mukushev2020 https://aclanthology.org/2020.signlang-1.27.pdf
+Tornay2020 https://publications.idiap.ch/downloads/reports/2019/Tornay_Idiap-RR-16-2019.pdf
+Carbo2025 https://aclanthology.org/2025.emnlp-main.1483.pdf
+Vandendriessche2026 http://www.lrec-conf.org/proceedings/lrec2026/workshops/signlang/pdf/2026.signlang-1.48.pdf
+Sarkar2026a https://arxiv.org/pdf/2608.10588
+Sarkar2026b https://arxiv.org/pdf/2611.16621
+Kezar2023a https://arxiv.org/pdf/2302.05759
+Granero2026 https://arxiv.org/pdf/2609.18772
+Cooper2017 https://www.jmlr.org/papers/volume13/cooper12a/cooper12a.pdf
+Bowden2004 https://ora.ox.ac.uk/objects/uuid:19d820c7-92d9-4b66-aeff-a0cc0fb915aa/files/sk06989642
