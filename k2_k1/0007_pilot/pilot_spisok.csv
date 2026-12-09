@@ -1,0 +1,401 @@
+unit_id,label,category,records,signers
+harf:а,А,kirill harfi,2,1
+harf:б,Б,kirill harfi,1,1
+harf:в,В,kirill harfi,1,1
+harf:г,Г,kirill harfi,1,1
+harf:д,Д,kirill harfi,1,1
+harf:е,Е,kirill harfi,2,1
+harf:ж,Ж,kirill harfi,4,2
+harf:з,З,kirill harfi,1,1
+harf:й,Й,kirill harfi,3,1
+harf:к,К,kirill harfi,3,2
+harf:л,Л,kirill harfi,1,1
+harf:н,Н,kirill harfi,3,2
+harf:о,О,kirill harfi,2,2
+harf:п,П,kirill harfi,1,1
+harf:р,Р,kirill harfi,1,1
+harf:с,С,kirill harfi,3,2
+harf:у,У,kirill harfi,2,2
+harf:ф,Ф,kirill harfi,3,2
+harf:х,Х,kirill harfi,1,1
+harf:ц,Ц,kirill harfi,3,2
+harf:ч,Ч,kirill harfi,3,1
+harf:ш,Ш,kirill harfi,1,1
+harf:ъ,Ъ,kirill harfi,3,2
+harf:ы,Ы,kirill harfi,2,1
+harf:ь,Ь,kirill harfi,4,2
+harf:э,Э,kirill harfi,1,1
+harf:ю,Ю,kirill harfi,4,1
+harf:я,Я,kirill harfi,3,2
+harf:ё,Ё,kirill harfi,2,1
+harf:ў,Ў,kirill harfi,3,1
+harf:a,A,lotin harfi,14,3
+harf:b,B,lotin harfi,11,2
+harf:ch,CH,lotin harfi,13,4
+harf:d,D,lotin harfi,11,2
+harf:e,E,lotin harfi,11,2
+harf:f,F,lotin harfi,11,2
+harf:g,G,lotin harfi,11,2
+harf:g',G',lotin harfi,11,2
+harf:h,H,lotin harfi,6,1
+harf:i,I,lotin harfi,6,1
+harf:j,J,lotin harfi,10,2
+harf:k,K,lotin harfi,11,2
+harf:l,L,lotin harfi,12,2
+harf:m,M,lotin harfi,11,2
+harf:n,N,lotin harfi,11,2
+harf:ng,NG,lotin harfi,9,2
+harf:o,O,lotin harfi,11,2
+harf:o',O',lotin harfi,11,2
+harf:p,P,lotin harfi,10,2
+harf:q,Q,lotin harfi,6,1
+harf:r,R,lotin harfi,11,2
+harf:s,S,lotin harfi,11,2
+harf:sh,SH,lotin harfi,13,3
+harf:t,T,lotin harfi,9,2
+harf:u,U,lotin harfi,12,2
+harf:v,V,lotin harfi,6,1
+harf:x,X,lotin harfi,11,2
+harf:y,Y,lotin harfi,6,1
+harf:z,Z,lotin harfi,11,2
+raqam:0,0,raqam,4,1
+raqam:1,1,raqam,7,1
+raqam:10,10,raqam,6,1
+raqam:100,100,raqam,1,0
+raqam:11,11,raqam,1,0
+raqam:12,12,raqam,1,0
+raqam:13,13,raqam,1,0
+raqam:14,14,raqam,1,0
+raqam:15,15,raqam,1,0
+raqam:16,16,raqam,1,0
+raqam:17,17,raqam,1,0
+raqam:18,18,raqam,1,0
+raqam:19,19,raqam,1,0
+raqam:2,2,raqam,6,1
+raqam:20,20,raqam,1,0
+raqam:200,200,raqam,1,0
+raqam:21,21,raqam,1,0
+raqam:22,22,raqam,1,0
+raqam:23,23,raqam,1,0
+raqam:24,24,raqam,1,0
+raqam:25,25,raqam,1,0
+raqam:26,26,raqam,1,0
+raqam:27,27,raqam,1,0
+raqam:28,28,raqam,1,0
+raqam:29,29,raqam,1,0
+raqam:3,3,raqam,6,1
+raqam:30,30,raqam,1,0
+raqam:300,300,raqam,1,0
+raqam:4,4,raqam,6,1
+raqam:40,40,raqam,1,0
+raqam:400,400,raqam,1,0
+raqam:5,5,raqam,7,1
+raqam:50,50,raqam,1,0
+raqam:500,500,raqam,1,0
+raqam:6,6,raqam,6,1
+raqam:60,60,raqam,1,0
+raqam:600,600,raqam,1,0
+raqam:7,7,raqam,6,1
+raqam:70,70,raqam,1,0
+raqam:700,700,raqam,1,0
+raqam:8,8,raqam,8,1
+raqam:80,80,raqam,1,0
+raqam:800,800,raqam,1,0
+raqam:9,9,raqam,6,1
+raqam:90,90,raqam,1,0
+raqam:900,900,raqam,1,0
+qoshiq,qoshiq,so‘z,11,7
+choy,choy,so‘z,13,6
+soat,soat,so‘z,11,6
+yoz,yoz,so‘z,10,6
+go'sht,go'sht,so‘z,9,6
+mart,mart,so‘z,9,6
+bugun,bugun,so‘z,8,6
+yakshanba,yakshanba,so‘z,8,6
+noyabr,noyabr,so‘z,7,6
+qayerda,qayerda,so‘z,16,5
+qish,qish,so‘z,15,5
+qozon,qozon,so‘z,14,5
+dasturxon,dasturxon,so‘z,13,5
+oshxona,oshxona,so‘z,13,5
+devor,devor,so‘z,12,5
+kuz,kuz,so‘z,12,5
+qachon,qachon,so‘z,12,5
+gilam,gilam,so‘z,11,5
+kreslo,kreslo,so‘z,11,5
+muzlatgich,muzlatgich,so‘z,11,5
+choynak,choynak,so‘z,10,5
+palto,palto,so‘z,10,5
+tuxum,tuxum,so‘z,10,5
+bahor,bahor,so‘z,9,5
+banka,banka,so‘z,9,5
+kenguru,kenguru,so‘z,9,5
+pichoq,pichoq,so‘z,9,5
+quyosh,quyosh,so‘z,9,5
+ko'k,ko'k,so‘z,8,5
+kurash,kurash,so‘z,8,5
+rasm,rasm,so‘z,8,5
+sho'rva,sho'rva,so‘z,8,5
+sport,sport,so‘z,8,5
+yanvar,yanvar,so‘z,8,5
+dekabr,dekabr,so‘z,7,5
+elak,elak,so‘z,7,5
+futbol,futbol,so‘z,7,5
+iyun,iyun,so‘z,7,5
+mayka,mayka,so‘z,7,5
+olimpiada,olimpiada,so‘z,7,5
+qo'lqop,qo'lqop,so‘z,7,5
+sanchqi,sanchqi,so‘z,7,5
+sigir,sigir,so‘z,7,5
+televizor,televizor,so‘z,7,5
+voleybol,voleybol,so‘z,7,5
+aprel,aprel,so‘z,6,5
+hafta,hafta,so‘z,6,5
+kepka,kepka,so‘z,6,5
+lift,lift,so‘z,6,5
+tovuq,tovuq,so‘z,6,5
+yo'q,yo'q,so‘z,13,4
+avtobus,avtobus,so‘z,12,4
+ot,ot,so‘z,12,4
+supurgi,supurgi,so‘z,12,4
+yaxshi,yaxshi,so‘z,12,4
+darvoza,darvoza,so‘z,11,4
+to'y,to'y,so‘z,11,4
+erkak,erkak,so‘z,10,4
+konserva,konserva,so‘z,10,4
+maymun,maymun,so‘z,10,4
+yana,yana,so‘z,10,4
+bobo,bobo,so‘z,9,4
+jarima,jarima,so‘z,9,4
+katta,katta,so‘z,9,4
+kichik,kichik,so‘z,9,4
+kostyum,kostyum,so‘z,9,4
+non,non,so‘z,9,4
+o'qlov,o'qlov,so‘z,9,4
+olma,olma,so‘z,9,4
+qizil,qizil,so‘z,9,4
+qo'y,qo'y,so‘z,9,4
+sher,sher,so‘z,9,4
+ayol,ayol,so‘z,8,4
+fil,fil,so‘z,8,4
+hojatxona,hojatxona,so‘z,8,4
+kurtka,kurtka,so‘z,8,4
+limon,limon,so‘z,8,4
+o'rdak,o'rdak,so‘z,8,4
+o'yin,o'yin,so‘z,8,4
+prokuror,prokuror,so‘z,8,4
+qavat,qavat,so‘z,8,4
+taksi,taksi,so‘z,8,4
+yemoq,yemoq,so‘z,8,4
+ayiq,ayiq,so‘z,7,4
+basketbol,basketbol,so‘z,7,4
+bola,bola,so‘z,7,4
+chorraha,chorraha,so‘z,7,4
+chorshanba,chorshanba,so‘z,7,4
+divan,divan,so‘z,7,4
+dushanba,dushanba,so‘z,7,4
+eshik,eshik,so‘z,7,4
+juma,juma,so‘z,7,4
+ko'rpa,ko'rpa,so‘z,7,4
+makaron,makaron,so‘z,7,4
+may,may,so‘z,7,4
+o'lim,o'lim,so‘z,7,4
+o'rgimchak,o'rgimchak,so‘z,7,4
+oson,oson,so‘z,7,4
+ota,ota,so‘z,7,4
+qiz bola,qiz bola,so‘z,7,4
+qor,qor,so‘z,7,4
+qurbaqa,qurbaqa,so‘z,7,4
+rais,rais,so‘z,7,4
+ruchka,ruchka,so‘z,7,4
+sariq,sariq,so‘z,7,4
+seshanba,seshanba,so‘z,7,4
+shanba,shanba,so‘z,7,4
+shim,shim,so‘z,7,4
+shirin,shirin,so‘z,7,4
+siz,siz,so‘z,7,4
+stol,stol,so‘z,7,4
+tuz,tuz,so‘z,7,4
+vaqt,vaqt,so‘z,7,4
+bank,bank,so‘z,6,4
+boks,boks,so‘z,6,4
+butilka,butilka,so‘z,6,4
+cho'chqa,cho'chqa,so‘z,6,4
+daqiqa,daqiqa,so‘z,6,4
+dars,dars,so‘z,6,4
+faks,faks,so‘z,6,4
+fevral,fevral,so‘z,6,4
+ilon,ilon,so‘z,6,4
+karate,karate,so‘z,6,4
+ko'ylak,ko'ylak,so‘z,6,4
+kulrang,kulrang,so‘z,6,4
+kurka,kurka,so‘z,6,4
+men,men,so‘z,6,4
+mototsikl,mototsikl,so‘z,6,4
+parda,parda,so‘z,6,4
+pushti,pushti,so‘z,6,4
+qandil,qandil,so‘z,6,4
+suv,suv,so‘z,6,4
+vertolyot,vertolyot,so‘z,6,4
+xokkey,xokkey,so‘z,6,4
+chiroq,chiroq,so‘z,5,4
+guvoh,guvoh,so‘z,5,4
+hech kim,hech kim,so‘z,5,4
+hujjat,hujjat,so‘z,5,4
+jadval,jadval,so‘z,5,4
+kalish,kalish,so‘z,5,4
+mebel,mebel,so‘z,5,4
+oktabr,oktabr,so‘z,5,4
+qiyin,qiyin,so‘z,5,4
+qiz,qiz,so‘z,5,4
+sentyabr,sentyabr,so‘z,5,4
+shamol,shamol,so‘z,5,4
+sichqon,sichqon,so‘z,5,4
+tayyorlamoq,tayyorlamoq,so‘z,5,4
+usta,usta,so‘z,5,4
+uy,uy,so‘z,5,4
+uyqusizlik,uyqusizlik,so‘z,5,4
+xo'roz,xo'roz,so‘z,5,4
+yo'lbars,yo'lbars,so‘z,5,4
+chempion,chempion,so‘z,4,4
+cho'mich,cho'mich,so‘z,4,4
+g'oz,g'oz,so‘z,4,4
+o'tgan yil,o'tgan yil,so‘z,4,4
+oshpaz,oshpaz,so‘z,4,4
+radio,radio,so‘z,4,4
+saxiy,saxiy,so‘z,4,4
+yuk tashuvchi,yuk tashuvchi,so‘z,4,4
+qalam,qalam,so‘z,13,3
+iltimos,iltimos,so‘z,12,3
+farrosh,farrosh,so‘z,10,3
+oila,oila,so‘z,10,3
+tez,tez,so‘z,10,3
+archa,archa,so‘z,9,3
+etik,etik,so‘z,9,3
+baliq,baliq,so‘z,8,3
+doim,doim,so‘z,8,3
+gul,gul,so‘z,8,3
+metro,metro,so‘z,8,3
+mushuk,mushuk,so‘z,8,3
+panama,panama,so‘z,8,3
+piyoz,piyoz,so‘z,8,3
+qilichbozlik,qilichbozlik,so‘z,8,3
+rahmat,rahmat,so‘z,8,3
+shippak,shippak,so‘z,8,3
+sochiq,sochiq,so‘z,8,3
+ba'zan,ba'zan,so‘z,7,3
+bozor,bozor,so‘z,7,3
+chang'i,chang'i,so‘z,7,3
+chumoli,chumoli,so‘z,7,3
+delfin,delfin,so‘z,7,3
+dorixona,dorixona,so‘z,7,3
+futbolka,futbolka,so‘z,7,3
+imtiyoz,imtiyoz,so‘z,7,3
+kartoshka,kartoshka,so‘z,7,3
+likopcha,likopcha,so‘z,7,3
+oq,oq,so‘z,7,3
+piyola,piyola,so‘z,7,3
+qarindosh,qarindosh,so‘z,7,3
+qayerga,qayerga,so‘z,7,3
+qonun,qonun,so‘z,7,3
+qora,qora,so‘z,7,3
+qurt,qurt,so‘z,7,3
+shaxmat,shaxmat,so‘z,7,3
+to'rt,to'rt,so‘z,7,3
+ular,ular,so‘z,7,3
+velosiped,velosiped,so‘z,7,3
+yugurish,yugurish,so‘z,7,3
+yugurmoq,yugurmoq,so‘z,7,3
+yulduz,yulduz,so‘z,7,3
+baho,baho,so‘z,6,3
+bilmoq,bilmoq,so‘z,6,3
+bo'ri,bo'ri,so‘z,6,3
+bo'tqa,bo'tqa,so‘z,6,3
+buka,buka,so‘z,6,3
+chaqmoq,chaqmoq,so‘z,6,3
+do'st,do'st,so‘z,6,3
+domino,domino,so‘z,6,3
+echki,echki,so‘z,6,3
+eslamoq,eslamoq,so‘z,6,3
+figurali uchish,figurali uchish,so‘z,6,3
+g'alaba,g'alaba,so‘z,6,3
+hech qachon,hech qachon,so‘z,6,3
+infarkt,infarkt,so‘z,6,3
+issiq,issiq,so‘z,6,3
+jiyan,jiyan,so‘z,6,3
+kecha,kecha,so‘z,6,3
+kiyinmoq,kiyinmoq,so‘z,6,3
+kofta,kofta,so‘z,6,3
+manzil,manzil,so‘z,6,3
+nima,nima,so‘z,6,3
+o'qimoq,o'qimoq,so‘z,6,3
+ona,ona,so‘z,6,3
+osmon,osmon,so‘z,6,3
+oy,oy,so‘z,6,3
+payshanba,payshanba,so‘z,6,3
+pechene,pechene,so‘z,6,3
+rossiya,rossiya,so‘z,6,3
+sabzi,sabzi,so‘z,6,3
+sekin,sekin,so‘z,6,3
+shakar,shakar,so‘z,6,3
+sosiska,sosiska,so‘z,6,3
+stakan,stakan,so‘z,6,3
+stul,stul,so‘z,6,3
+tova,tova,so‘z,6,3
+trolleybus,trolleybus,so‘z,6,3
+tufli,tufli,so‘z,6,3
+turmoq,turmoq,so‘z,6,3
+uzum,uzum,so‘z,6,3
+yomg'ir,yomg'ir,so‘z,6,3
+aroq,aroq,so‘z,5,3
+avtomobil,avtomobil,so‘z,5,3
+aytmoq,aytmoq,so‘z,5,3
+bekat,bekat,so‘z,5,3
+besh,besh,so‘z,5,3
+bulut,bulut,so‘z,5,3
+daftar,daftar,so‘z,5,3
+davlat,davlat,so‘z,5,3
+deraza,deraza,so‘z,5,3
+do'kon,do'kon,so‘z,5,3
+ertak,ertak,so‘z,5,3
+falaj,falaj,so‘z,5,3
+familiya,familiya,so‘z,5,3
+gimnastika,gimnastika,so‘z,5,3
+gol,gol,so‘z,5,3
+grechka,grechka,so‘z,5,3
+jigarrang,jigarrang,so‘z,5,3
+jirafa,jirafa,so‘z,5,3
+kafel,kafel,so‘z,5,3
+karidor,karidor,so‘z,5,3
+kekkaygan,kekkaygan,so‘z,5,3
+kerak,kerak,so‘z,5,3
+kim,kim,so‘z,5,3
+kredit,kredit,so‘z,5,3
+manti,manti,so‘z,5,3
+maosh,maosh,so‘z,5,3
+maqtamoq,maqtamoq,so‘z,5,3
+markaz,markaz,so‘z,5,3
+mazali,mazali,so‘z,5,3
+moldova,moldova,so‘z,5,3
+musobaqa,musobaqa,so‘z,5,3
+paypoq,paypoq,so‘z,5,3
+pirog,pirog,so‘z,5,3
+pul,pul,so‘z,5,3
+qisqa,qisqa,so‘z,5,3
+qoida,qoida,so‘z,5,3
+qon ketish,qon ketish,so‘z,5,3
+qum,qum,so‘z,5,3
+rahbar,rahbar,so‘z,5,3
+ro'mol,ro'mol,so‘z,5,3
+shaftoli,shaftoli,so‘z,5,3
+sharf,sharf,so‘z,5,3
+shifokor,shifokor,so‘z,5,3
+sovuq,sovuq,so‘z,5,3
+tanaffus,tanaffus,so‘z,5,3
+tekshirmoq,tekshirmoq,so‘z,5,3
+telegraf,telegraf,so‘z,5,3
+tong,tong,so‘z,5,3
+tulki,tulki,so‘z,5,3
+tuya,tuya,so‘z,5,3
+un,un,so‘z,5,3
+vino,vino,so‘z,5,3
