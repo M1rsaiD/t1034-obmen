@@ -1,0 +1,132 @@
+"""Таблицы CSV из журналов прогонов (письмо 0001: Д9, п. 8 и п. 10).
+Запуск: python tablitsy.py K2 --set primary --metric comp.mean.bal_acc --pairs В1:В0 [--holm] [--runs runs] [--out reports/tables]
+Числа берутся только из журналов. Если прогонов не хватает, в таблице стоит «нет данных».
+--set — набор сравнений (primary или secondary); метка входит в имя файла, чтобы наборы одной серии не затирали друг друга."""
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
+
+import komponent_tajriba as kt
+
+SEEDS = (0, 1, 2)                                                          # п. 3.6: три зерна на фолд
+ALPHA = 0.01                                                               # уровень вердикта: интервал 99 % (п. 8)
+COLS = ["metric", "arm_a", "arm_b", "mean_a", "mean_b", "diff", "ci_lo", "ci_hi", "n_pos_of_10", "verdict", "p_boot", "p_flip", "holm"]
+HERE = Path(__file__).resolve().parent
+
+
+def load(series, runs):
+    logs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((Path(runs) / series).glob("*.json"))]
+    return [g for g in logs if "metrics" in g and not g.get("diagnostic")]   # внутренняя проверка и диагностика в таблицы не идут
+
+
+def value(log, metric):
+    v = log["metrics"]
+    for key in metric.split("."):
+        v = v[key]
+    return float(v)
+
+
+def by_fold(logs, arm, metric, seeds=SEEDS):
+    """-> ({фолд: (значение, исполнители)}, [фолды без полного набора прогонов]).
+    Значение: сначала среднее по зёрнам, затем по разбиениям по жестам, если они есть."""
+    cell, who = {}, {}
+    for g in logs:
+        if g["arm"] == arm:
+            cell.setdefault(g["fold"], {}).setdefault(g["split"], {})[g["seed"]] = value(g, metric)
+            who[g["fold"]] = "+".join(g.get("eval_signers") or [str(g["fold"])])
+    splits = set().union(*[set(s) for s in cell.values()]) if cell else set()
+    done, missing = {}, []
+    for fold, per in sorted(cell.items()):
+        if set(per) == splits and all(set(s) >= set(seeds) for s in per.values()):
+            done[fold] = (float(np.mean([np.mean([s[z] for z in seeds]) for s in per.values()])), who[fold])
+        else:
+            missing.append(fold)
+    return done, missing
+
+
+def boot_p(d, n=20000, seed=0):
+    """Двусторонняя вероятность по тому же пересэмплированию исполнителей, что в bootstrap_ci."""
+    x, rng = np.asarray(d, float), np.random.default_rng(seed)
+    m = x[rng.integers(0, len(x), (n, len(x)))].mean(1)
+    return float(min(1.0, 2 * min((m <= 0).mean(), (m >= 0).mean())))
+
+
+def flip_p(d):
+    """Точный двусторонний тест перестановки знаков (П4 письма 0007): все 2^n наборов знаков разностей,
+    статистика — средняя разность. Наименьшее возможное значение 2 / 2^n; при десяти исполнителях 2/1024."""
+    x = np.asarray(d, float)
+    signs = 1 - 2 * ((np.arange(2 ** len(x))[:, None] >> np.arange(len(x))) & 1)
+    return float((np.abs(signs @ x) >= abs(x.sum()) - 1e-12 * np.abs(x).sum()).mean())
+
+
+def holm(ps, alpha=ALPHA):
+    """Поправка Холма (п. 8.6): какие сравнения остаются значимыми на уровне alpha."""
+    keep, ok = [False] * len(ps), True
+    for rank, i in enumerate(np.argsort(ps)):
+        ok = ok and ps[i] <= alpha / (len(ps) - rank)
+        keep[i] = bool(ok)
+    return keep
+
+
+def compare(logs, metric, a, b, n_folds=10, seeds=SEEDS):
+    """Строка таблицы сравнения: попарные разности по исполнителям, интервал 99 %, вердикт (п. 8)."""
+    row = dict.fromkeys(COLS, "")
+    row.update(metric=metric, arm_a=a, arm_b=b, verdict="нет данных")
+    (va, ma), (vb, mb) = by_fold(logs, a, metric, seeds), by_fold(logs, b, metric, seeds)
+    folds = sorted(set(va) & set(vb))
+    if len(folds) != n_folds or ma or mb or len(va) != len(vb):
+        return row
+    xa, xb = np.array([va[f][0] for f in folds]), np.array([vb[f][0] for f in folds])
+    d = xa - xb
+    lo, hi = kt.bootstrap_ci(d, n=20000, level=0.99)
+    row.update(mean_a=xa.mean(), mean_b=xb.mean(), diff=d.mean(), ci_lo=lo, ci_hi=hi, n_pos_of_10=int((d > 0).sum()),
+               verdict="установлено" if lo > 0 else "хуже" if hi < 0 else "не установлено", p_boot=boot_p(d), p_flip=flip_p(d))
+    return row
+
+
+def tables(series, metrics, pairs, runs, out, use_holm=False, n_folds=10, label="primary"):
+    logs = load(series, runs)
+    rows = [compare(logs, m, a, b, n_folds) for m in metrics for a, b in pairs]
+    if use_holm:                                                           # несколько первичных сравнений: вердикт только после поправки по p_flip
+        most = int(ALPHA * 2 ** (n_folds - 1))                             # при большем семействе порог ALPHA/m ниже наименьшего p_flip
+        if len(rows) > most:
+            raise ValueError(f"в семействе {len(rows)} сравнений: при {n_folds} исполнителях и уровне {ALPHA} поправку Холма "
+                             f"не пройдёт ни одно; первичных сравнений должно быть не больше {most}")
+        keeps = holm([1.0 if r["verdict"] == "нет данных" else r["p_flip"] for r in rows])   # сравнение без данных остаётся в семействе
+        for r, keep in zip(rows, keeps):
+            if r["verdict"] != "нет данных":
+                r["holm"] = "да" if keep else "нет"
+                r["verdict"] = r["verdict"] if keep else "не установлено"
+    signers = [dict(signer_code=who, arm=arm, metric=m, value=v) for m in metrics for arm in sorted({g["arm"] for g in logs})
+               for v, who in by_fold(logs, arm, m)[0].values()]
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    for name, cols, data in ((f"{series}_{label}_compare.csv", COLS, rows),
+                             (f"{series}_{label}_by_signer.csv", ["signer_code", "arm", "metric", "value"], signers)):
+        with open(out / name, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=cols)
+            w.writeheader()
+            w.writerows(data)
+    return rows, signers
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("series")
+    ap.add_argument("--metric", nargs="+", required=True)
+    ap.add_argument("--pairs", nargs="+", required=True, help="пары вариантов вида А:Б, разность считается как А − Б")
+    ap.add_argument("--set", dest="label", required=True, choices=("primary", "secondary"), help="набор сравнений: метка в имени файла")
+    ap.add_argument("--holm", action="store_true", help="поправка Холма по p_flip для набора первичных сравнений")
+    ap.add_argument("--folds", type=int, default=10)
+    ap.add_argument("--runs", default=str(HERE / "runs"))
+    ap.add_argument("--out", default=str(HERE / "reports" / "tables"))
+    a = ap.parse_args(argv)
+    for r in tables(a.series, a.metric, [p.split(":") for p in a.pairs], a.runs, a.out, a.holm, a.folds, a.label)[0]:
+        print(r["metric"], r["arm_a"], "−", r["arm_b"], "|", r["verdict"], "|", r["diff"], r["ci_lo"], r["ci_hi"], "| p_flip", r["p_flip"])
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,419 @@
+"""Д5, Д6, Д7: пакеты переменной длины, цикл обучения, голова жеста. Проверки приёмки из п. 6.2 письма 0001."""
+import json
+
+import numpy as np
+import pytest
+import torch
+
+import komponent_tajriba as kt
+import opyt
+
+BASE = dict(series="K-test", arm="В1", data="synthetic", heads="components", encoder="shared", d=64, lr=3e-3, epochs=60, batch=None)
+
+
+@pytest.fixture(scope="module")
+def bundle():
+    return opyt.synthetic_bundle()
+
+
+def reference(route):
+    """Показатели самопроверки, посчитанные её же способом: fit() на полном пакете."""
+    D = kt.selftest_data()
+    mu, sd = D["Xtr"].mean((0, 1)), D["Xtr"].std((0, 1)) + 1e-6
+    Xtr, Xte, Xun = [(x - mu) / sd for x in (D["Xtr"], D["Xte"], D["Xun"])]
+    Y = {k: torch.tensor([D["seen"][s][k] for s in D["ytr"]]) for k in kt.COMPS}
+    torch.manual_seed(0)
+    model = kt.fit(kt.MultiHead(Xtr.shape[2], D["nv"], route=route), Xtr, Y)
+    with torch.no_grad():
+        acc = {k: float((model(Xte)[k].argmax(1) == torch.tensor([D["seen"][s][k] for s in D["yte"]])).float().mean()) for k in kt.COMPS}
+    names, S = kt.sign_scores(model, Xun, D["lex"])
+    y = [names.index(s) for s in D["yun"]]
+    return acc, kt.topk(S, y), kt.mrr(S, y)
+
+
+CUDA = pytest.param("cuda", marks=pytest.mark.skipif(not torch.cuda.is_available(), reason="нет видеокарты"))
+
+
+@pytest.mark.parametrize("device", ["cpu", CUDA])
+def test_batch_equals_single(device):
+    torch.manual_seed(0)
+    seqs = [torch.randn(t, 78).numpy() for t in (5, 9, 14)]
+    X, L = opyt.pad_batch(seqs)
+    assert X.shape == (3, 14, 78) and L.tolist() == [5, 9, 14] and (X[0, 5:] == 0).all()
+    for route in (None, kt.CHANNELS):
+        model = kt.MultiHead(78, dict(h=5, l=4, o=4, m=3), route=route).to(device)
+        with torch.no_grad():
+            both = model(X.to(device), L)
+            for i, s in enumerate(seqs):
+                one = model(torch.as_tensor(s)[None].to(device))
+                assert all(torch.allclose(both[k][i], one[k][0], atol=1e-5) for k in both)
+    lists = {k: list(range(s.start, s.stop)) for k, s in kt.CHANNELS.items()}       # маршрут списком столбцов — то же, что срезом
+    torch.manual_seed(1)
+    a = kt.MultiHead(78, dict(h=5, l=4, o=4, m=3), route=kt.CHANNELS)
+    torch.manual_seed(1)
+    b = kt.MultiHead(78, dict(h=5, l=4, o=4, m=3), route=lists)
+    with torch.no_grad():
+        assert all(torch.equal(a(X, L)[k], b(X, L)[k]) for k in lists)
+    assert opyt.pad_batch(seqs, cap=9)[0].shape[1] == 9 and opyt.pad_batch(seqs, cap=9)[1].tolist() == [5, 9, 9]
+    assert 10 <= opyt.length_cap([10] * 99 + [1000]) < 1000
+
+
+def test_split_keeps_test_signer_out(bundle):
+    tr, ev, un, unseen = opyt.select(bundle, 0, 0)
+    who, unit = bundle["signer"], bundle["unit"]
+    assert len(tr) == 240 and len(ev) == 240 and len(un) == 80 and len(unseen) == 20
+    assert {who[i] for i in tr} == {"s1", "s2"} and {who[i] for i in ev + un} == {"s0"}
+    assert not {unit[i] for i in tr} & set(unseen) and {unit[i] for i in un} == set(unseen)
+    tr2, ev2, un2, _ = opyt.select(bundle, 0, 0, hold_inner=True)             # внутренняя проверка: s0 не участвует вовсе
+    assert {who[i] for i in tr2} == {"s1"} and {who[i] for i in ev2} == {"s2"} and not un2
+    # у обучающего исполнителя есть записи невиданных единиц: в обучение они идти не должны
+    leak = dict(bundle, signer=["s1" if u in set(unseen) and i % 2 else w for i, (u, w) in enumerate(zip(unit, who))])
+    tr3, ev3, un3, _ = opyt.select(leak, 0, 0)
+    assert not {unit[i] for i in tr3} & set(unseen) and len(tr3) == 240 and len(un3) == 40 and len(ev3) == 240
+
+
+@pytest.mark.parametrize("enc,route", [("shared", None), ("channel", kt.CHANNELS)])
+def test_reproduces_selftest(bundle, enc, route):
+    acc, top1, mrr = reference(route)
+    own = {"route": {k: [k] for k in kt.COMPS}} if route else {}             # самопроверка подаёт в кодировщик канал без признака «измерено»
+    m = opyt.run(dict(BASE, encoder=enc, **own), fold=0, seed=0, split=0, bundle=bundle)["metrics"]
+    for k in kt.COMPS:
+        assert abs(m["comp"][k]["acc"] - acc[k]) < 1e-6
+    z = m["zero_shot"]["strict"]["all"]
+    assert abs(z["top1_unseen"] - top1) < 1e-6 and abs(z["mrr_unseen"] - mrr) < 1e-6
+    if enc == "channel":                                                       # на независимых каналах невиданные жесты узнаются
+        assert z["top1_unseen"] > 0.9 and m["zero_shot"]["strict"]["unseen"]["top1"] > 0.9
+
+
+def test_same_seed_same_log(bundle):
+    cfg = dict(BASE, epochs=8, batch=64)
+    a, b, c = (opyt.run(cfg, 0, s, split=0, bundle=bundle) for s in (0, 0, 1))
+    assert a["metrics"] == b["metrics"] and a["floor"] == b["floor"] and a["config"] == b["config"]
+    assert a["metrics"] != c["metrics"]                                        # другое зерно — другой прогон
+
+
+def test_floors_and_group_scoring(bundle):
+    log = opyt.run(dict(BASE, epochs=2), 0, 0, split=0, bundle=bundle)
+    for k in kt.COMPS:
+        f = log["floor"][k]
+        assert 0 < f["majority_acc"] < 1 and abs(f["random_acc"] - 1 / bundle["sizes"][k]) < 1e-9
+    z = log["metrics"]["zero_shot"]
+    assert z["nonunique_share"] == 0                                           # в синтетике все коды разные,
+    assert z["strict"] == z["group"]                                           # поэтому два способа счёта совпадают
+    codes = {"a": dict(h=0), "b": dict(h=1), "c": dict(h=1)}                   # b и c неразличимы
+    S, pos = opyt.by_group(np.array([[0.1, 0.9, 0.9]]), list(codes), codes, ["h"])
+    assert S.shape == (1, 2) and pos == {"a": 0, "b": 1, "c": 1}
+
+
+def test_inner_validation_selects_epochs(bundle):
+    log = opyt.run(dict(BASE, epochs=12), 0, 0, split=0, select_mode=True, bundle=bundle)
+    assert log["mode"] == "select" and len(log["curve"]) == 12 and 1 <= log["best_epoch"] <= 12
+    assert log["curve"][log["best_epoch"] - 1] == max(log["curve"]) and log["n_train"] == 120 and log["n_test"] == 120
+    assert "metrics" not in log                                                # тестовый исполнитель не оценивается
+
+
+def test_sign_head_learns(bundle):
+    """Д7: голова жеста учится на синтетике, число параметров записано; поздняя сумма с правилом (2.5) считается."""
+    only = opyt.run(dict(BASE, arm="Ж0", heads="sign", sign_by="head"), 0, 0, bundle=bundle)
+    both = opyt.run(dict(BASE, arm="Ж1", heads="both", sign_by="head"), 0, 0, bundle=bundle)
+    chance = 1 / only["n_units_train"]
+    assert only["metrics"]["sign"]["top1"] > 20 * chance and both["metrics"]["sign"]["top1"] > 20 * chance
+    assert both["config"]["n_params"] > only["config"]["n_params"] > 0 and "comp" in both["metrics"] and "comp" not in only["metrics"]
+    rule = opyt.run(dict(BASE, arm="Ж2", encoder="channel", sign_by="rule"), 0, 0, bundle=bundle)
+    assert rule["metrics"]["sign"]["top1"] > 0.9 and set(rule["metrics"]["sign"]["by_signer"]) == {"s0"}
+    sel = opyt.run(dict(BASE, arm="Ж3", heads="both", sign_by="fusion", primary="sign.top1", epochs=10), 0, 0, select_mode=True, bundle=bundle)
+    assert sel["best_lambda"] in opyt.LAMBDAS and 1 <= sel["best_epoch"] <= 10
+    fus = opyt.run(dict(BASE, arm="Ж3", heads="both", sign_by="fusion", **{"lambda": 0}), 0, 0, bundle=bundle)
+    assert fus["metrics"]["sign"]["top1"] == both["metrics"]["sign"]["top1"]   # λ = 0 — это голова жеста без добавки
+
+
+HEADS = dict(tau=5, h=8, h2=9, l=5, o=6, m=7, mu=3, rho=2)                    # стартовые значения приложения Б письма 0001
+
+
+@pytest.mark.parametrize("d,d_in", [(3, 165), (2, 104)])
+def test_channels_cover_whole_vector(d, d_in):
+    """П1 письма 0007 и письмо 0008: объединение каналов равно всему вектору вместе с разностями формы и ориентации
+    ведущей кисти; оба признака «измерено» идут в каждый кодировщик."""
+    two, n_dif = dict(d=d, two=True, changes=True), 21 * d + (9 if d == 3 else 2)
+    route, g = opyt.routing({}, list(HEADS), d_in, two), opyt.groups(d_in, d, True)
+    assert {i for v in route.values() for i in v} == set(range(d_in + n_dif))
+    assert len(g["ok"]) == 2 and all(set(g["ok"]) <= set(v) for v in route.values())
+    assert {k for k, v in route.items() if max(v) >= d_in} == {"mu"}           # в В2 разности идут в канал внутреннего движения
+    assert g["dh"] + g["do"] == list(range(d_in, d_in + n_dif))                # столбцы with_changes идут сразу за вектором
+    assert set(route["tau"]) == set(g["l"] + g["o2"] + g["l2"] + g["m2"] + g["ok"])
+    assert set(route["mu"]) == set(g["m"] + g["dh"] + g["do"] + g["ok"])
+    with pytest.raises(ValueError, match="o2"):                                # без типа жеста каналы второй кисти не покрыты
+        opyt.routing({}, [k for k in HEADS if k != "tau"], d_in, two)
+    with pytest.raises(ValueError, match="dh"):                                # без внутреннего движения не покрыты разности
+        opyt.routing({}, [k for k in HEADS if k != "mu"], d_in, two)
+    own = {"route": {"h": ["l", "ok"]}}
+    assert set(opyt.routing(dict(own, data="synthetic"), ["h"], d_in, two)["h"]) == set(g["l"] + g["ok"])   # на синтетике свой маршрут не проверяется
+    with pytest.raises(ValueError, match="не покрывают"):                      # на корпусе покрытие проверяется и при своём маршруте
+        opyt.routing(dict(own, data="corpus"), ["h"], d_in, two)
+    full = {"route": {k: opyt.ROUTE[k] + ["ok"] for k in HEADS}, "data": "corpus"}
+    assert opyt.routing(full, list(HEADS), d_in, two) == route                 # свой маршрут, покрывающий всё, на корпусе проходит
+    flat, n_one = dict(d=d, two=False, changes=False), n_dif + 2 * d + 1       # раскладка опорного кода: одна рука, без разностей
+    one = opyt.routing({}, list(kt.COMPS), n_one, flat)
+    assert {i for v in one.values() for i in v} == set(range(n_one)) and "dh" not in opyt.groups(n_one, d, False, False)
+
+
+def test_changes_are_not_taken_across_missing_hand():
+    """Изменение формы и ориентации во времени: разности соседних кадров за секунду; через кадр без кисти не считаются."""
+    ch = kt.channels(3, two=True)
+    x = np.random.default_rng(0).normal(size=(6, 165)).astype(np.float32)
+    x[2, :ch["o"].stop] = 0                                                    # кадр без кисти: форма и ориентация нулевые
+    y, n = opyt.with_changes(x, ch, fps=30.0), ch["o"].stop
+    assert y.shape == (6, 165 + n) and y.dtype == np.float32 and (y[:, :165] == x).all() and (y[[0, 2, 3], 165:] == 0).all()
+    assert np.allclose(y[1, 165:], 30 * (x[1, :n] - x[0, :n]), atol=1e-4) and np.allclose(y[5, 165:], 30 * (x[5, :n] - x[4, :n]), atol=1e-4)
+    assert np.allclose(opyt.with_changes(x, ch, fps=60.0)[:, 165:], 2 * y[:, 165:], atol=1e-4)
+
+
+def moving_shape_bundle(n=40, T=12):
+    """Записи для головы внутреннего движения: у единицы stat форма кисти постоянна, у chg меняется от A к B; запястье неподвижно."""
+    rng = np.random.default_rng(0)
+    A, B = rng.normal(size=(2, 21, 3))
+    A[[0, 5, 9, 17]] = B[[0, 5, 9, 17]] = [[0, 0, 0], [-0.3, 1, 0], [0, 1, 0], [0.4, 0.9, 0]]   # ладонь задаёт систему кисти
+    pt = lambda *v: np.tile(np.array(v, dtype=float), (T, 1))
+    t = np.linspace(0, 1, T)[:, None, None]
+    X, unit, signer = [], [], []
+    for i in range(2 * n):
+        chg = i % 2
+        a = A if chg or i % 4 else B                                           # у постоянных записей встречаются обе формы
+        hand = ((1 - t) * A + t * B if chg else np.repeat(a[None], T, 0)) + rng.normal(scale=0.01, size=(T, 21, 3))
+        rec = dict(rh=0.2 * hand + [0.1, -0.2, 0.0], lh=np.full((T, 21, 3), np.nan), ls=pt(-0.5, 0, 0), rs=pt(0.5, 0, 0),
+                   nose=pt(0, -0.6, 0.1), mouth=pt(0, -0.5, 0.1), fps=30.0)
+        X.append(kt.features(rec, two=True))
+        unit.append("chg" if chg else "stat")
+        signer.append("s1" if i < n else "s0")
+    return dict(X=X, unit=unit, signer=signer, fps=[30.0] * len(X), codes=dict(stat=dict(mu=0), chg=dict(mu=1)), sizes=dict(mu=2),
+                d=3, two=True, changes=True, folds={0: dict(test=["s0"], inner=[])}, version="t", base_version="t", prep_hash="t")
+
+
+def test_inner_movement_channel_sees_shape_change():
+    """П. 7.1: канал внутреннего движения = движение + изменение формы и ориентации во времени. Без производных он слеп."""
+    b = moving_shape_bundle()
+    acc = lambda groups: opyt.run(dict(BASE, encoder="channel", route={"mu": groups}), 0, 0, bundle=b)["metrics"]["comp"]["mu"]["acc"]
+    assert acc(["m", "dh", "do", "ok"]) > 0.95 and acc(["m", "ok"]) < 0.7      # без производных остаётся шум запястья: уровень случайного
+    assert opyt.tensors(b, [0, 1], 99)[0].shape[2] == 165 + 72 and opyt.tensors(dict(b, changes=False), [0, 1], 99)[0].shape[2] == 165   # письмо 0008: разности входят в общий вектор
+
+
+def test_default_routing_on_two_hand_layout():
+    """П1, П2 и письмо 0008: В1 и В2 на раскладке с двумя кистями и восемью головами видят один вектор из 165 значений и
+    72 разностей; оба числа параметров в журнале."""
+    b = moving_shape_bundle()
+    b.update(codes=dict(stat={k: 0 for k in HEADS}, chg={k: 1 for k in HEADS}), sizes=HEADS)
+    ref = opyt.run(dict(BASE, epochs=2), 0, 0, bundle=b)["config"]
+    var = opyt.run(dict(BASE, arm="В2", encoder="channel", base=dict(encoder="shared"), epochs=40), 0, 0, bundle=b)
+    c = var["config"]
+    assert ref["n_params"] == opyt.n_params([165 + 72], HEADS, 64) == c["n_params_base"] and abs(c["n_params"] - ref["n_params"]) <= 0.05 * ref["n_params"]
+    assert c["d"] < c["d_base"] == 64 and set(var["metrics"]["comp"]) == set(HEADS) | {"mean"}
+    assert var["metrics"]["comp"]["mu"]["acc"] > 0.95                          # канал внутреннего движения видит изменение формы
+    both = opyt.run(dict(BASE, arm="Ж1", heads="both", sign_by="head", epochs=2), 0, 0, bundle=b)["config"]
+    assert both["n_params"] == opyt.n_params([165 + 72], {**HEADS, "sign": 2}, 64)   # варианты с головой жеста получают тот же вектор
+    flat = opyt.run(dict(BASE, epochs=2), 0, 0, bundle=dict(b, changes=False))["config"]
+    assert flat["n_params"] == opyt.n_params([165], HEADS, 64)                # набор без разностей (вход [30]) не меняется
+
+
+def test_param_budget(bundle):
+    """П2 письма 0007: размер слоя варианта выводится так, чтобы число параметров было не дальше 5 % от базового."""
+    route = opyt.routing({}, list(HEADS), 165, dict(d=3, two=True, changes=True))   # настоящий вход при d = 3: 165 значений и 72 разности
+    real = lambda d, r: sum(p.numel() for p in kt.MultiHead(237, HEADS, d=d, route=r).parameters())
+    dims, base = [len(v) for v in route.values()], opyt.n_params([237], HEADS, 64)
+    w = opyt.width(dims, HEADS, base)
+    own = opyt.n_params(dims, HEADS, w)
+    assert base == real(64, None) and own == real(w, route) and abs(own - base) <= 0.05 * base and w < 64
+    assert abs(opyt.n_params(dims, HEADS, 64) - base) > 0.05 * base            # при одинаковом размере слоя бюджет не выполняется
+    ref = opyt.run(dict(BASE, epochs=2), 0, 0, split=0, bundle=bundle)["config"]
+    var = opyt.run(dict(BASE, arm="В2", encoder="channel", base=dict(encoder="shared"), epochs=2), 0, 0, split=0, bundle=bundle)["config"]
+    assert ref["d"] == ref["d_base"] == 64 and ref["n_params_base"] is None
+    assert ref["n_params"] == opyt.n_params([bundle["X"][0].shape[1]], bundle["sizes"], 64)   # синтетика самопроверки подаётся как есть
+    assert var["n_params_base"] == ref["n_params"] and abs(var["n_params"] - ref["n_params"]) <= 0.05 * ref["n_params"]
+    assert var["d_base"] == 64 and var["d"] == opyt.width([64, 4, 10, 4], bundle["sizes"], ref["n_params"]) != 64
+
+
+def test_epochs_come_from_select_log(tmp_path, bundle):
+    """П3 письма 0007: основной прогон берёт число эпох из журнала внутренней проверки того же варианта, фолда и зерна."""
+    cfg, runs = tmp_path / "v1.json", tmp_path / "runs" / "K-test"
+    cfg.write_text(json.dumps(dict(BASE, epochs=6)), encoding="utf-8")
+    args = lambda seed, *more: ["--config", str(cfg), "--fold", "0", "--seed", str(seed), "--out", str(tmp_path / "runs"), *more]
+    read = lambda name: json.loads((runs / name).read_text(encoding="utf-8"))
+    opyt.main(args(0, "--select"))
+    opyt.main(args(0))
+    assert read("В1_f0_s0.json")["config"]["epochs"] == read("В1_f0_s0_select.json")["best_epoch"]
+    assert read("В1_f0_s0.json")["config"]["epochs_from"] == "В1_f0_s0_select.json"
+    fake = dict(read("В1_f0_s0_select.json"), seed=1, best_epoch=3)            # у зерна 1 внутренняя проверка выбрала три эпохи
+    (runs / "В1_f0_s1_select.json").write_text(json.dumps(fake), encoding="utf-8")
+    opyt.main(args(1))
+    assert read("В1_f0_s1.json")["config"]["epochs"] == 3 and read("В1_f0_s1.json")["config"]["epochs_from"] == "В1_f0_s1_select.json"
+    opyt.main(args(2))                                                         # журнала внутренней проверки нет: синтетике можно из конфига
+    assert read("В1_f0_s2.json")["config"]["epochs"] == 6 and read("В1_f0_s2.json")["config"]["epochs_from"] == "config"
+    with pytest.raises(ValueError, match="_select"):                           # на корпусе без такого журнала прогон не идёт
+        opyt.run(dict(BASE, data="corpus"), 0, 0, bundle=bundle)
+    with pytest.raises(ValueError, match="пакет"):                             # на корпусе пакет 64 записи (письмо 0010)
+        opyt.run(dict(BASE, data="corpus", epochs=2), 0, 0, select_mode=True, bundle=bundle)
+    assert opyt.run(dict(BASE, data="corpus", epochs=2, batch=64), 0, 0, select_mode=True, bundle=bundle)["mode"] == "select"
+    (runs / "В1_f0_s3_select.json").write_text(json.dumps(dict(fake, seed=3, config=dict(fake["config"], lr=1e-3))), encoding="utf-8")
+    with pytest.raises(SystemExit, match="других настройках"):                 # внутренняя проверка шла с другим шагом обучения
+        opyt.main(args(3))
+    cfg.write_text(json.dumps(dict(BASE, arm="Ж3", heads="both", sign_by="fusion", epochs=4)), encoding="utf-8")
+    (runs / "Ж3_f0_s0_select.json").write_text(json.dumps(dict(fake, arm="Ж3", seed=0, best_epoch=2, best_lambda=0.5)), encoding="utf-8")
+    opyt.main(args(0))                                                         # для Ж3 из того же журнала берётся λ
+    assert read("Ж3_f0_s0.json")["config"]["lambda"] == 0.5 and read("Ж3_f0_s0.json")["config"]["epochs"] == 2
+
+
+def test_inner_validation_uses_primary_metric(bundle):
+    """Число эпох выбирается по первичному показателю серии; путь показателя задаёт ключ primary."""
+    a = opyt.run(dict(BASE, epochs=8, primary="comp.mean.bal_acc"), 0, 0, split=0, select_mode=True, bundle=bundle)
+    b = opyt.run(dict(BASE, epochs=8, primary="comp.h.mcc"), 0, 0, split=0, select_mode=True, bundle=bundle)
+    assert a["primary"] == "comp.mean.bal_acc" and b["primary"] == "comp.h.mcc" and a["curve"] != b["curve"]
+    with pytest.raises(KeyError):                                              # у внутреннего исполнителя синтетики нет записей невиданных единиц
+        opyt.run(dict(BASE, epochs=1, primary="zero_shot.group.all.top1_unseen"), 0, 0, split=0, select_mode=True, bundle=bundle)
+    leak = dict(bundle, signer=["s2" if u in set(bundle["unseen"][0]) and w == "s0" else w for u, w in zip(bundle["unit"], bundle["signer"])])
+    z = opyt.run(dict(BASE, epochs=3, primary="zero_shot.group.all.top1_unseen"), 0, 0, split=0, select_mode=True, bundle=leak)
+    assert len(z["curve"]) == 3 and all(0 <= v <= 1 for v in z["curve"])       # теперь такие записи есть, показатель считается
+
+
+def test_rule_coverage():
+    """П5 письма 0007: единицы со значением вне обученных считаются; показатели без примеров даются на всех и на покрытых."""
+    rng = np.random.default_rng(0)
+    codes = {**{f"u{i}": dict(h=i % 2) for i in range(6)}, "r1": dict(h=2), "r2": dict(h=2)}
+    unit = [u for u in codes for _ in range(3)] * 2                            # по три записи единицы у s1 и у s0
+    signer = ["s1"] * 24 + ["s0"] * 24
+    X = [(rng.normal(size=(6, 78)) + 3 * codes[u]["h"]).astype(np.float32) for u in unit]
+    b = dict(X=X, unit=unit, signer=signer, codes=codes, sizes=dict(h=3), d=3, two=False, changes=False, unseen={0: ["u5", "r2"]},
+             folds={0: dict(test=["s0"], inner=[])}, version="t", base_version="t", prep_hash="t")
+    log = opyt.run(dict(BASE, epochs=30), 0, 0, split=0, bundle=b)
+    assert log["rare"]["h"] == dict(values=1, train=3)                         # значение 2 в обучении есть только у r1: три записи
+    assert log["uncovered_units"] == dict(seen=1, unseen=1, seen_total=6, unseen_total=2)
+    z, zc = log["metrics"]["zero_shot"], log["metrics"]["zero_shot_covered"]
+    assert z["n"] == 6 and zc["n"] == 3                                        # записи u5 и r2 против записей одной u5
+    assert zc["strict"]["unseen"]["top1"] == 1.0 and z["strict"]["unseen"]["top1"] == 0.5   # голова не училась значению 2
+
+
+def test_sign_metrics_counts_skipped_records():
+    """П8 письма 0007: по каждому исполнителю пишется число записей, не оценённых из-за отсутствия класса в обучении."""
+    S = np.array([[0.9, 0.1], [0.2, 0.8], [0.6, 0.4], [0.7, 0.3], [0.5, 0.5]])
+    m = opyt.sign_metrics(S, ["a", "b", "x", "b", "x"], ["p1", "p1", "p1", "p2", "p3"], ["a", "b"])
+    assert m["by_signer"]["p1"] == dict(top1=1.0, top5=1.0, n=2, skipped=1)
+    assert m["by_signer"]["p2"] == dict(top1=0.0, top5=1.0, n=1, skipped=0)
+    assert m["by_signer"]["p3"] == dict(n=0, skipped=1)                        # у исполнителя нет оцениваемых записей
+    assert m["top1"] == 0.5 and m["top5"] == 1.0                               # среднее по исполнителям, у которых они есть
+
+
+def test_rare_values_are_left_out():
+    """П. 5.4: значение, которого в обучении фолда меньше пяти записей, не участвует в потерях и в оценке своей головы."""
+    rng = np.random.default_rng(0)
+    codes = {f"u{i}": dict(h=i % 2) for i in range(6)}
+    codes["u6"] = dict(h=2)                                                    # значение 2 есть только у одной единицы
+    unit = [u for u in codes for _ in range(3)] * 2                            # по три записи единицы у s1 и у s0
+    signer = ["s1"] * 21 + ["s0"] * 21
+    X = [(rng.normal(size=(6, 78)) + codes[u]["h"]).astype(np.float32) for u in unit]
+    bundle = dict(X=X, unit=unit, signer=signer, codes=codes, sizes=dict(h=3), d=3, two=False, changes=False,
+                  folds={0: dict(test=["s0"], inner=[])}, version="t", base_version="t", prep_hash="t")
+    log = opyt.run(dict(BASE, epochs=30), 0, 0, bundle=bundle)
+    assert log["rare"]["h"] == dict(values=1, train=3) and log["metrics"]["comp"]["h"]["n"] == 18    # 21 запись минус 3 редкие
+    assert log["metrics"]["comp"]["h"]["acc"] == 1.0 and np.isfinite(log["floor"]["h"]["majority_acc"])
+    keep = opyt.run(dict(BASE, epochs=30, min_count=1), 0, 0, bundle=bundle)
+    assert keep["rare"]["h"] == dict(values=0, train=0) and keep["metrics"]["comp"]["h"]["n"] == 21
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="нет видеокарты")
+def test_cuda_matches_cpu_and_repeats(bundle):
+    """На видеокарте те же показатели, что на процессоре, и одно зерно даёт один журнал (в том числе с малыми пакетами)."""
+    for enc in ("shared", "channel"):
+        cpu = opyt.run(dict(BASE, encoder=enc), 0, 0, split=0, bundle=bundle)["metrics"]
+        gpu = [opyt.run(dict(BASE, encoder=enc, device="cuda"), 0, 0, split=0, bundle=bundle)["metrics"] for _ in range(2)]
+        assert gpu[0] == gpu[1] and abs(gpu[0]["comp"]["mean"]["acc"] - cpu["comp"]["mean"]["acc"]) < 0.02
+    small = [opyt.run(dict(BASE, device="cuda", batch=64, epochs=10), 0, 0, split=0, bundle=bundle)["metrics"] for _ in range(2)]
+    assert small[0] == small[1]
+
+
+def test_log_file(tmp_path):
+    cfg = tmp_path / "v1.json"
+    cfg.write_text(json.dumps(dict(BASE, epochs=2)), encoding="utf-8")
+    args = ["--config", str(cfg), "--fold", "0", "--seed", "0", "--split", "0", "--out", str(tmp_path / "runs")]
+    opyt.main(args)
+    log = json.loads((tmp_path / "runs" / "K-test" / "В1_f0_s0_r0.json").read_text(encoding="utf-8"))
+    need = {"series", "arm", "fold", "seed", "split", "commit", "corpus_version", "base_version", "prep_hash", "config",
+            "n_train", "n_test", "n_units_train", "n_units_test", "metrics", "floor", "time_s", "env"}
+    assert need <= set(log) and {"d", "lr", "epochs", "n_params"} <= set(log["config"]) and {"python", "torch", "numpy"} <= set(log["env"])
+    with pytest.raises(SystemExit):                                            # журнал не переписывается
+        opyt.main(args)
+
+
+def test_corpus_bundle(tmp_path, monkeypatch):
+    """Загрузчик корпуса: набор из записей размеченных единиц. Каналы § 2.4 идут с разностями, вход [30] без них;
+    фолды — исполнители списков [30], внутренний — следующий по порядку. Корпус искусственный, устроен как настоящий."""
+    import adapter
+    from test_adapter import mini_corpus
+    local, _ = mini_corpus(tmp_path / "corpus")
+    monkeypatch.setattr(adapter, "LOCAL", local)
+    adapter.reset()
+    base = tmp_path / "baza"
+    base.mkdir()
+    (base / "kod_v1.0.csv").write_text("единица,h,h2\nolma,2,\nharf:b,1,3\n", encoding="utf-8")     # в базе две единицы из четырёх
+    (base / "alifbo_v1.0.csv").write_text("компонент,номер значения,значение\nh,1,B\nh,2,A\nh2,1,B\nh2,2,A\nh2,3,S\n", encoding="utf-8")
+    cfg = dict(BASE, data="corpus", codes=str(base), cache=str(tmp_path / "cache"), epochs=1, epochs_from="t", min_count=1, batch=64)
+    b = opyt.load_bundle(cfg)
+    assert b["unit"] == ["harf:b", "olma", "olma"] and b["signer"] == ["S11", "S01", None] and b["fps"] == [30.0, 25.0, 30.0]
+    assert b["codes"] == {"olma": dict(h=1, h2=0), "harf:b": dict(h=0, h2=3)} and b["sizes"] == dict(h=2, h2=4)   # пустая вторая кисть — значение 0
+    assert [x.shape for x in b["X"]] == [(6, 160), (11, 160), (10, 160)] and b["changes"] and b["d"] == 3 and b["two"] and b["place2d"]   # место в плоскости кадра
+    assert b["folds"] == {0: dict(test=["S01"], inner=[])} and len(b["prep_hash"]) == 16 and len(b["version"]) == 12 and b["base_version"] == "1.0"
+    assert b["suspect"] == [False, False, True] and b["skip"] == set()        # запись с вопросом к владельцу помечена; неверных меток нет
+    log = opyt.run(cfg, 0, 0, bundle=b)                                       # обучение на записях корпуса проходит
+    assert log["n_train"] == 2 and log["n_test"] == 1 and log["config"]["n_params"] == opyt.n_params([160 + 72], b["sizes"], 64)
+    assert log["inner"] == [] and log["suspect"] == dict(train=1, test=0) and log["diagnostic"] is False and log["config"]["batch"] == 64
+    old = opyt.load_bundle(dict(cfg, input="30"))                             # вход по способу [30]
+    assert [x.shape for x in old["X"]] == [(6, 708), (11, 708), (10, 708)] and not old["changes"] and old["prep_hash"] == "input30"
+    assert opyt.run(dict(cfg, input="30"), 0, 0, bundle=old)["config"]["n_params"] == opyt.n_params([708], b["sizes"], 64)
+    monkeypatch.setattr(adapter, "wrong_labels", lambda: {"C01/2"})           # запись с неверной меткой в проверку не идёт
+    alone = opyt.load_bundle(cfg)
+    assert alone["skip"] == {1}
+    with pytest.raises(ValueError, match="нет оцениваемых записей"):          # других записей у тестового исполнителя нет
+        opyt.run(cfg, 0, 0, bundle=alone)
+    adapter.reset()
+
+
+def test_routing_with_place_in_plane():
+    """Письмо 0010, вариант Б: вектор из 160 значений и 72 разностей; каналы п. 7.1 покрывают его целиком."""
+    b = dict(d=3, two=True, changes=True, place2d=True)
+    route, g = opyt.routing({}, list(HEADS), 160, b), opyt.groups(160, 3, True, True, True)
+    assert {i for v in route.values() for i in v} == set(range(232)) and [len(g[k]) for k in ("l", "m", "l2", "m2", "ok")] == [8, 2, 2, 2, 2]
+    assert {k: len(v) for k, v in route.items()} == dict(tau=23, h=65, h2=65, l=10, o=11, m=4, mu=76, rho=4)
+    x = np.random.default_rng(0).normal(size=(5, 160)).astype(np.float32)
+    bundle = dict(b, X=[x], fps=[25.0])
+    assert opyt.tensors(bundle, [0], 99)[0].shape == (1, 5, 232)
+
+
+def test_inner_validation_takes_enough_records():
+    """Письмо 0010: внутренний исполнитель — следующий за тестовым; если у него меньше 100 оцениваемых записей,
+    добавляется следующий. Тестовый исполнитель в набор не входит."""
+    order, n = ["a", "b", "c", "d"], dict(a=300, b=40, c=70, d=20)
+    assert opyt.inner_signers(order, "d", n) == ["a"] and opyt.inner_signers(order, "a", n) == ["b", "c"]
+    assert opyt.inner_signers(order, "b", n) == ["c", "d", "a"] and opyt.inner_signers(order, "c", n) == ["d", "a"]
+    assert opyt.inner_signers(order, "a", n, need=30) == ["b"] and opyt.inner_signers(order, "a", dict.fromkeys(order, 1)) == ["b", "c", "d"]
+    assert opyt.inner_signers(["a"], "a", n) == []
+    assert opyt.inner_signers(["a", "b", "c"], "a", dict(b=100, c=5)) == ["b"] and opyt.inner_signers(["a", "b", "c"], "a", dict(b=99, c=5)) == ["b", "c"]   # ровно 100 хватает
+
+
+def test_wrong_label_records_are_not_evaluated(bundle):
+    """Письмо 0010 (как в [30]): запись с неверной меткой не оценивается, но в обучении остаётся."""
+    tr, ev, un, _ = opyt.select(bundle, 0, 0)
+    drop = {ev[0], un[0], tr[0]}
+    tr2, ev2, un2, _ = opyt.select(dict(bundle, skip=drop), 0, 0)
+    assert tr2 == tr and ev2 == ev[1:] and un2 == un[1:]
+    inner = opyt.select(bundle, 0, 0, hold_inner=True)[1]                    # во внутренней проверке — так же
+    assert opyt.select(dict(bundle, skip={inner[0]}), 0, 0, hold_inner=True)[1] == inner[1:]
+
+
+def test_diagnostic_runs_may_use_one_channel(bundle):
+    """Письмо 0010: ключ diagnostic разрешает на корпусе маршрут, не покрывающий вектор (таблица K3_cross); он пишется в журнал."""
+    two, own = dict(d=3, two=True, changes=True), {"route": {"h": ["l", "ok"]}, "data": "corpus"}
+    with pytest.raises(ValueError, match="не покрывают"):
+        opyt.routing(own, ["h"], 165, two)
+    assert len(opyt.routing(dict(own, diagnostic=True), ["h"], 165, two)["h"]) == 12
+    with pytest.raises(ValueError, match="не покрывают"):                      # без своего маршрута ключ ничего не разрешает
+        opyt.routing(dict(data="corpus", diagnostic=True), ["h"], 165, two)
+    cross = {k: ["l"] for k in kt.COMPS}                                       # все головы смотрят на канал места
+    log = opyt.run(dict(BASE, encoder="channel", route=cross, diagnostic=True, epochs=1), 0, 0, bundle=bundle)
+    assert log["diagnostic"] is True and opyt.run(dict(BASE, epochs=1), 0, 0, bundle=bundle)["diagnostic"] is False
