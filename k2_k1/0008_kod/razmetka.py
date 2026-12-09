@@ -1,0 +1,349 @@
+"""Разметка и база кодов (письмо 0001: Д8, Д10, п. 5.4, серии К0 и К1).
+Запуск: python razmetka.py pilot [--size 400] | check <файлы> --pilot список.csv | agree <файлы> | kod <согласованный файл>
+Команда pilot берёт таблицу записей у adapter.py. Команды files, rare и k1 подключаются к нему следующими."""
+import argparse
+import csv
+import re
+from pathlib import Path
+
+import numpy as np
+from openpyxl import load_workbook
+
+import komponent_tajriba as kt
+import opyt
+
+HERE = Path(__file__).resolve().parent
+LETTERS = "ABCDEFGHIJKLMNOPQ"                                              # столбцы листа Belgilash
+COMP_COL = dict(tau="E", h="F", h2="G", l="H", o="J", m="K", mu="L", rho="M")   # приложение Б письма 0001
+REQUIRED = dict(E="тип жеста", F="форма ведущей кисти", H="место", J="ориентация", K="траектория", L="внутреннее движение",
+                M="повтор", N="уверенность", P="код разметчика", Q="дата")
+WORD = "so‘z"                                                              # категория «слово» в шаблоне
+NONE = "—"                                                                 # пустая форма второй кисти как значение
+
+
+def write_csv(path, cols, rows):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        w.writerows(rows)
+
+
+def neighbor_counts(codes):
+    """Число соседей каждой единицы по формуле (2.3): единицы, отличающиеся не больше чем одним компонентом."""
+    comps = list(next(iter(codes.values())))
+    table = {k: {v: i for i, v in enumerate(sorted({c[k] for c in codes.values()}, key=str))} for k in comps}
+    M = np.array([[table[k][c[k]] for k in comps] for c in codes.values()])
+    return {s: int(((M != M[i]).sum(1) <= 1).sum()) - 1 for i, s in enumerate(codes)}       # без самой единицы
+
+
+def base_tables(codes, units, out):
+    """Серия К1. codes: {единица: {компонент: значение}} — база; units: {единица: (категория, число записей)} — весь корпус.
+    Пишет K1_coverage.csv, K1_values.csv, K1_summary.csv, K1_groups.csv и возвращает сводку."""
+    out = Path(out)
+    comps = list(next(iter(codes.values())))
+    cats = sorted({c for c, _ in units.values()})
+    cov = [[cat, sum(c == cat for c, _ in units.values()), sum(units[u][0] == cat for u in codes),
+            sum(units[u][1] for u in codes if units[u][0] == cat)] for cat in cats]
+    cov.append(["всего", len(units), len(codes), sum(units[u][1] for u in codes)])
+    write_csv(out / "K1_coverage.csv", ["категория", "единиц в корпусе", "единиц в базе", "записей покрыто"], cov)
+    vals = [[k, v, sum(c[k] == v for c in codes.values()), sum(units[u][1] for u, c in codes.items() if c[k] == v)]
+            for k in comps for v in sorted({c[k] for c in codes.values()}, key=str)]
+    write_csv(out / "K1_values.csv", ["компонент", "значение", "единиц", "записей"], vals)
+    groups = {}
+    for u, c in codes.items():
+        groups.setdefault(tuple(c[k] for k in comps), []).append(u)
+    same = sorted((g for g in groups.items() if len(g[1]) > 1), key=lambda g: -len(g[1]))
+    write_csv(out / "K1_groups.csv", ["группа", "размер", "код", "единицы"],
+              [[i + 1, len(us), " | ".join(map(str, code)), "; ".join(us)] for i, (code, us) in enumerate(same)])
+    nb = np.array(list(neighbor_counts(codes).values()))
+    q1, med, q3 = np.percentile(nb, [25, 50, 75])
+    summary = dict(units=len(codes), U=kt.uniqueness(codes), neighbors_q1=float(q1), neighbors_median=float(med), neighbors_q3=float(q3),
+                   groups=len(same), largest_group=max((len(us) for _, us in same), default=1))
+    write_csv(out / "K1_summary.csv", ["показатель", "значение"],
+              [["единиц в базе", summary["units"]], ["U, доля единиц с уникальным кодом (2.4)", summary["U"]],
+               ["число соседей (2.3): первый квартиль", summary["neighbors_q1"]], ["число соседей: медиана", summary["neighbors_median"]],
+               ["число соседей: третий квартиль", summary["neighbors_q3"]], ["групп единиц с одинаковым кодом", summary["groups"]],
+               ["размер наибольшей группы", summary["largest_group"]]])
+    return summary
+
+
+# ---------------------------------------------------------------- п. 5.4: пилот и файлы разметчиков
+def pilot(recs, size=400):
+    """Шаг 1. recs — таблица записей адаптера (unit_id, label, category, signer, source, rec_id).
+    Все буквы и цифры корпуса, затем слова: сначала классы с двумя и более исполнителями и тремя и более записями,
+    внутри — по числу исполнителей, затем по числу записей, по убыванию. -> список единиц."""
+    units = {}
+    for r in recs:
+        u = units.setdefault(r["unit_id"], dict(unit_id=r["unit_id"], label=r["label"], category=r["category"], signers=set(), recs=[]))
+        u["recs"].append(r)
+        if r["signer"] is not None:
+            u["signers"].add(r["signer"])
+    fixed = sorted((u for u in units.values() if u["category"] != WORD), key=lambda u: (u["category"], u["unit_id"]))
+    words = sorted((u for u in units.values() if u["category"] == WORD),
+                   key=lambda u: (not (len(u["signers"]) >= 2 and len(u["recs"]) >= 3), -len(u["signers"]), -len(u["recs"]), u["unit_id"]))
+    return fixed + words[:max(0, size - len(fixed))]
+
+
+def count_bin(n):
+    """Группа единицы по числу записей: те же границы, что в [30] и в серии К5."""
+    return "1" if n == 1 else "2" if n == 2 else "3–4" if n <= 4 else "5 и больше"
+
+
+def pilot_report(chosen, recs):
+    """Сводка пилота для отчёта: единицы по категориям, покрытые записи, доля корпуса, записи по исполнителям;
+    распределение единиц по числу записей и по числу исполнителей (П10 письма 0008)."""
+    cats = sorted({u["category"] for u in chosen})
+    covered = [r for u in chosen for r in u["recs"]]
+    who = sorted({r["signer"] for r in covered if r["signer"] is not None})
+    bins = [count_bin(len(u["recs"])) for u in chosen]
+    n_who = [len(u["signers"]) for u in chosen]
+    return dict(units={c: sum(u["category"] == c for u in chosen) for c in cats}, recordings=len(covered),
+                share=len(covered) / len(recs), by_signer={w: sum(r["signer"] == w for r in covered) for w in who},
+                no_signer=sum(r["signer"] is None for r in covered),
+                by_records={b: bins.count(b) for b in ("1", "2", "3–4", "5 и больше")}, by_signers={n: n_who.count(n) for n in sorted(set(n_who))})
+
+
+def source_of(unit):
+    """Где эксперт посмотрит жест: открытая ссылка, если она есть; для записей пилота — только идентификатор записи."""
+    open_recs = [r for r in unit["recs"] if r.get("source") != "пилот" and r.get("link")]
+    return open_recs[0]["link"] if open_recs else unit["recs"][0]["rec_id"]
+
+
+def make_files(units, template, annotators, out_dir):
+    """Шаг 2. Копия шаблона на разметчика: заполнены столбцы A–D, строка-образец убрана, лист Alifbo не тронут."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for code in annotators:
+        wb = load_workbook(template)
+        ws = wb["Belgilash"]
+        if len(units) > ws.max_row - 1:
+            raise ValueError(f"в шаблоне {ws.max_row - 1} строк с выпадающими списками, единиц {len(units)}")
+        for c in range(1, len(LETTERS) + 1):
+            ws.cell(2, c).value = None                                     # строка-образец N-0000
+        for i, u in enumerate(units, start=2):
+            for c, v in enumerate((u["unit_id"], u["label"], u["category"], source_of(u)), start=1):
+                ws.cell(i, c).value = v
+        paths.append(out_dir / f"Belgilash_{code}_v0.1.xlsx")
+        wb.save(paths[-1])
+    return paths
+
+
+# ---------------------------------------------------------------- п. 5.4: приём файлов
+def alphabet(xlsx):
+    """Допустимые значения по столбцам листа Belgilash: из выпадающих списков, которые ссылаются на лист Alifbo.
+    -> {столбец: [(номер значения, значение)]}; номер — «Tartib raqami» листа Alifbo."""
+    wb = load_workbook(xlsx)
+    ws, al = wb["Belgilash"], wb["Alifbo"]
+    out = {}
+    for dv in ws.data_validations.dataValidation:
+        m = re.fullmatch(r"=?Alifbo!\$C\$(\d+):\$C\$(\d+)", str(dv.formula1 or ""))
+        if not m:
+            continue
+        rows = [r for r in range(int(m[1]), int(m[2]) + 1) if al.cell(r, 3).value not in (None, "")]
+        vals = [(int(al.cell(r, 2).value or i + 1), str(al.cell(r, 3).value).strip()) for i, r in enumerate(rows)]
+        for ref in str(dv.sqref).split():
+            out[re.match(r"[A-Z]+", ref)[0]] = vals
+    return out
+
+
+def read_file(xlsx):
+    """Строки листа Belgilash: {столбец: текст}, без пустых строк и без образца N-0000."""
+    ws = load_workbook(xlsx, read_only=True)["Belgilash"]
+    rows = []
+    for n, vals in enumerate(ws.iter_rows(min_row=2, max_col=len(LETTERS), values_only=True), start=2):
+        row = {c: "" if v is None else str(v).strip() for c, v in zip(LETTERS, vals)}
+        if any(row.values()) and row["A"] != "N-0000":
+            rows.append(dict(row, _row=n))
+    return rows
+
+
+def check(xlsx, pilot_units):
+    """Шаг 3. Список ошибок файла разметчика; значения не исправляются."""
+    al = alphabet(xlsx)
+    allowed = {c: [v for _, v in vals] for c, vals in al.items()}
+    kinds = {v: n for n, v in al["E"]}                                     # тип жеста: 1 одноручный, 2–4 двуручные, 5 другое
+    errs, first = [], {}
+    bad = lambda r, col, msg: errs.append(dict(file=Path(xlsx).name, row=r["_row"], unit=r["A"], column=col, problem=msg))
+    for r in read_file(xlsx):
+        if not r["A"]:
+            bad(r, "A", "нет идентификатора единицы")
+        for col, vals in allowed.items():
+            if r[col] and r[col] not in vals:
+                bad(r, col, f"значения «{r[col]}» нет в списке листа Alifbo")
+        for col, name in REQUIRED.items():
+            if not r[col]:
+                bad(r, col, f"не заполнено: {name}")
+        kind = kinds.get(r["E"])
+        if kind in (2, 3, 4) and not r["G"]:
+            bad(r, "G", "двуручный жест без формы второй кисти")
+        if kind == 1 and r["G"]:
+            bad(r, "G", "одноручный жест с формой второй кисти")
+        if r["A"] in first:
+            bad(r, "A", f"повтор идентификатора, первая строка {first[r['A']]}")
+        first.setdefault(r["A"], r["_row"])
+    extra = [(u, "единицы пилота нет в файле") for u in sorted(set(pilot_units) - set(first))]
+    extra += [(u, "единицы нет в списке пилота") for u in sorted(set(first) - set(pilot_units)) if u]
+    return errs + [dict(file=Path(xlsx).name, row="", unit=u, column="A", problem=msg) for u, msg in extra]
+
+
+# ---------------------------------------------------------------- п. 5.4, серия К0: согласованность
+def kappa(M):
+    """M[единицы, разметчики]: каппа Коэна для двух разметчиков, Флейсса для трёх и более; nan, если значение одно."""
+    M = np.asarray(M)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        k = kt.cohen_kappa(M[:, 0], M[:, 1]) if M.shape[1] == 2 else kt.fleiss_kappa(M)
+    return float(k) if np.isfinite(k) else float("nan")
+
+
+def kappa_ci(M, n_boot=2000, level=0.95, seed=0):
+    """Каппа и интервал бутстрепом по единицам."""
+    M, rng = np.asarray(M), np.random.default_rng(seed)
+    ks = np.array([kappa(M[rng.integers(0, len(M), len(M))]) for _ in range(n_boot)])
+    lo, hi = np.nanpercentile(ks, [50 * (1 - level), 50 * (1 + level)]) if np.isfinite(ks).any() else (float("nan"),) * 2
+    return kappa(M), float(lo), float(hi)
+
+
+def agree(files, out, threshold=0.67, n_boot=2000):
+    """Шаг 4 и серия К0: каппа по компонентам и категориям, таблицы сопряжённости, список расхождений.
+    Считается по единицам, которые есть у всех разметчиков. Пустая форма второй кисти — отдельное значение.
+    Для формы второй кисти справочно даётся каппа на единицах, которым хотя бы один разметчик указал двуручный тип
+    или форму второй кисти (П9 письма 0008); порог применяется только к общей."""
+    out = Path(out)
+    data = [{r["A"]: r for r in read_file(f)} for f in files]
+    cat_no = {v: n for n, v in alphabet(files[0])["C"]}                    # 1 слово, 2 и 3 буквы, 4 цифра
+    common = sorted(set.intersection(*[set(d) for d in data]))
+    groups = {"все": common, "слова": [], "буквы": [], "цифры": []}
+    for u in common:
+        name = {1: "слова", 2: "буквы", 3: "буквы", 4: "цифры"}.get(cat_no.get(data[0][u]["C"]))
+        if name:
+            groups[name].append(u)
+    label = lambda d, u, col: d[u][col] or NONE
+    kinds = {v: n for n, v in alphabet(files[0])["E"]}                     # тип жеста: 2–4 двуручные
+    two = [u for u in common if any(kinds.get(d[u]["E"]) in (2, 3, 4) or d[u]["G"] for d in data)]
+    rows, result = [], {}
+    for comp, col in COMP_COL.items():
+        for name, units in {**groups, **({"двуручные": two} if comp == "h2" else {})}.items():
+            if len(units) < 2:
+                continue
+            k, lo, hi = kappa_ci([[label(d, u, col) for d in data] for u in units], n_boot)
+            rows.append([comp, name, len(units), k, lo, hi, threshold, ("да" if k >= threshold else "нет") if name == "все" else ""])
+            result[comp, name] = k
+        vals = sorted({label(d, u, col) for d in data for u in common})
+        table = {a: dict.fromkeys(vals, 0) for a in vals}
+        for u in common:
+            for i in range(len(data)):
+                for j in range(i + 1, len(data)):
+                    table[label(data[i], u, col)][label(data[j], u, col)] += 1
+        write_csv(out / f"K0_confusion_{comp}.csv", ["разметчик i / разметчик j"] + vals, [[a] + [table[a][b] for b in vals] for a in vals])
+    write_csv(out / "K0_kappa.csv", ["компонент", "категория", "число единиц", "каппа", "нижняя граница 95 %", "верхняя граница 95 %", "порог", "принят"], rows)
+    codes = [next(iter(d.values()))["P"] if d else "" for d in data]
+    dis = [[u, data[0][u]["B"], comp] + [label(d, u, col) for d in data] +
+           ["; ".join(c for c, d in zip(codes, data) if d[u]["N"] == "shubhali"), " | ".join(d[u]["O"] for d in data if d[u]["O"])]
+           for u in common for comp, col in COMP_COL.items() if len({label(d, u, col) for d in data}) > 1]
+    write_csv(out / "K0_disagreements.csv", ["единица", "слово или буква", "компонент"] + [f"разметчик {c}" for c in codes] + ["пометка shubhali", "комментарии"], dis)
+    return result
+
+
+def rare_values(files, recs, folds, out, min_count=5):
+    """П10 письма 0008, после check и до встречи экспертов. По каждому файлу и компоненту: сколько значений встречается;
+    сколько из них имеют не меньше min_count записей в обучающей части каждого фолда; наименьшее по фолдам число таких
+    значений; сколько значений ниже порога хотя бы в одном фолде. Обучающая часть — та же, что в опытах (opyt.select).
+    recs — таблица записей адаптера (unit_id, signer); folds — {фолд: {"test": [исполнители], ...}}."""
+    rows = []
+    for f in files:
+        data = {r["A"]: r for r in read_file(f)}
+        code = next(iter(data.values()))["P"] if data else ""
+        b = dict(unit=[r["unit_id"] for r in recs], signer=[r["signer"] for r in recs], codes=data, folds=folds)
+        train = [[data[b["unit"][i]] for i in opyt.select(b, k)[0]] for k in folds]
+        for comp, col in COMP_COL.items():
+            vals = sorted({r[col] or NONE for r in data.values()})
+            ok = np.array([[sum((r[col] or NONE) == v for r in t) for v in vals] for t in train]) >= min_count   # [фолды, значения]
+            rows.append([code, comp, len(vals), int(ok.all(0).sum()), int(ok.sum(1).min()), int((~ok.all(0)).sum())])
+    write_csv(Path(out) / "K0_rare_values.csv", ["разметчик", "компонент", "значений", "проходят порог в каждом фолде",
+                                                  "наименьшее по фолдам число проходящих", "ниже порога хотя бы в одном фолде"], rows)
+    return rows
+
+
+# ---------------------------------------------------------------- п. 5.4, шаг 5: итоговые коды
+def kod(xlsx, out, version="1.0"):
+    """Согласованный файл -> alifbo_v<версия>.csv и kod_v<версия>.csv. Номер значения — его порядок в листе Alifbo."""
+    out, al = Path(out), alphabet(xlsx)
+    num = {c: {v: n for n, v in al[col]} for c, col in COMP_COL.items()}
+    write_csv(out / f"alifbo_v{version}.csv", ["компонент", "номер значения", "значение"],
+              [[c, n, v] for c, col in COMP_COL.items() for n, v in al[col]])
+    rows = []
+    for r in read_file(xlsx):
+        wrong = [c for c, col in COMP_COL.items() if r[col] and r[col] not in num[c]]
+        if wrong:
+            raise ValueError(f"строка {r['_row']}, единица {r['A']}: значения нет в листе Alifbo: {wrong}; файл должен пройти check")
+        rows.append([r["A"]] + [num[c].get(r[col], "") for c, col in COMP_COL.items()])
+    write_csv(out / f"kod_v{version}.csv", ["единица"] + list(COMP_COL), rows)
+    return rows
+
+
+def load_kod(folder, version="1.0"):
+    """База кодов для опытов: kod_v<версия>.csv и alifbo_v<версия>.csv -> ({единица: {компонент: номер значения с нуля}},
+    {компонент: число значений}). У формы второй кисти номер 0 значит «пусто», значений на одно больше, чем в алфавите."""
+    folder = Path(folder)
+    with open(folder / f"alifbo_v{version}.csv", encoding="utf-8") as f:
+        n = {}
+        for comp, *_ in list(csv.reader(f))[1:]:
+            n[comp] = n.get(comp, 0) + 1
+    with open(folder / f"kod_v{version}.csv", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    sizes = {c: n[c] + (c == "h2") for c in rows[0] if c != "единица"}
+    codes = {r["единица"]: {c: int(r[c] or 0) - (c != "h2") for c in sizes} for r in rows}
+    bad = [(u, c) for u, code in codes.items() for c, v in code.items() if not 0 <= v < sizes[c]]
+    if bad:
+        raise ValueError(f"в базе кодов значение вне алфавита или пустое: {bad[:5]}")
+    return codes, sizes
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("pilot", help="список пилота и сводка по корпусу")
+    p.add_argument("--size", type=int, default=400)
+    p.add_argument("--out", default=str(HERE / "reports"))
+    p = sub.add_parser("check", help="приём файлов разметчиков")
+    p.add_argument("files", nargs="+")
+    p.add_argument("--pilot", required=True, help="CSV со списком единиц пилота, первый столбец — идентификатор")
+    p = sub.add_parser("agree", help="согласованность, серия К0")
+    p.add_argument("files", nargs="+")
+    p.add_argument("--out", default=str(HERE / "reports" / "tables"))
+    p = sub.add_parser("kod", help="итоговые коды из согласованного файла")
+    p.add_argument("file")
+    p.add_argument("--out", default=str(HERE / "baza"))
+    a = ap.parse_args(argv)
+    if a.cmd == "pilot":
+        import adapter                                                     # здесь, а не сверху: adapter сам берёт write_csv отсюда
+        recs = adapter.list_recordings()
+        chosen = pilot(recs, a.size)
+        rep = pilot_report(chosen, recs)
+        write_csv(Path(a.out) / "pilot_spisok.csv", ["unit_id", "label", "category", "records", "signers"],
+                  [[u["unit_id"], u["label"], u["category"], len(u["recs"]), len(u["signers"])] for u in chosen])
+        rows = [["единиц", "всего", len(chosen)]] + [["единиц", c, n] for c, n in rep["units"].items()]
+        rows += [["записей покрыто", "", rep["recordings"]], ["доля корпуса", "", rep["share"]], ["записей без исполнителя", "", rep["no_signer"]]]
+        for name, key in (("записей исполнителя", "by_signer"), ("единиц по числу записей", "by_records"), ("единиц по числу исполнителей", "by_signers")):
+            rows += [[name, k, n] for k, n in rep[key].items()]
+        write_csv(Path(a.out) / "tables" / "pilot_svodka.csv", ["показатель", "группа", "значение"], rows)
+        print(f"пилот: {len(chosen)} единиц, записей {rep['recordings']}, доля корпуса {rep['share']:.3f}")
+    elif a.cmd == "check":
+        with open(a.pilot, encoding="utf-8") as f:
+            units = [r[0] for r in list(csv.reader(f))[1:]]
+        errs = [e for f in a.files for e in check(f, units)]
+        for e in errs:
+            print(e["file"], e["row"], e["unit"], e["column"], e["problem"], sep=" | ")
+        print(f"ошибок: {len(errs)}")
+    elif a.cmd == "agree":
+        for (comp, name), k in agree(a.files, a.out).items():
+            print(comp, name, round(k, 3))
+    else:
+        print(f"единиц в базе: {len(kod(a.file, a.out))}")
+
+
+if __name__ == "__main__":
+    main()
