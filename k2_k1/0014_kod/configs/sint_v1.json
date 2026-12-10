@@ -1,0 +1,11 @@
+{
+ "series": "K-sint",
+ "arm": "В1",
+ "data": "synthetic",
+ "heads": "components",
+ "encoder": "shared",
+ "d": 64,
+ "lr": 0.003,
+ "epochs": 60,
+ "batch": null
+}
