@@ -1,0 +1,27 @@
+{
+ "series": "K5",
+ "data": "corpus",
+ "codes": "baza",
+ "base_version": "1.0",
+ "encoder": "shared",
+ "d": 64,
+ "lr": 0.003,
+ "epochs": 200,
+ "batch": 64,
+ "device": "cuda",
+ "primary": "sign.top1",
+ "grid": {
+  "base": "Ж0",
+  "d": [
+   64,
+   128
+  ],
+  "lr": [
+   0.001,
+   0.003
+  ]
+ },
+ "arm": "Ж0",
+ "heads": "sign",
+ "sign_by": "head"
+}
