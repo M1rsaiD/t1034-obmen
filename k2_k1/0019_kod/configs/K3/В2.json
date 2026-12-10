@@ -1,0 +1,29 @@
+{
+ "series": "K3",
+ "data": "corpus",
+ "codes": "baza",
+ "base_version": "1.0",
+ "heads": "components",
+ "d": 64,
+ "lr": 0.003,
+ "epochs": 200,
+ "batch": 64,
+ "device": "cuda",
+ "arm": "В2",
+ "encoder": "channel",
+ "base": {
+  "encoder": "shared"
+ },
+ "primary": "zero_shot.group.all.top1_unseen",
+ "grid": {
+  "base": "В1",
+  "d": [
+   64,
+   128
+  ],
+  "lr": [
+   0.001,
+   0.003
+  ]
+ }
+}
