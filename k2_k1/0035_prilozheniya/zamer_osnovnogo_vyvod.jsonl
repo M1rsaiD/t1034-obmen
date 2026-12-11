@@ -1,0 +1,8 @@
+{"arm": "Ж0", "d": 256, "T": 128, "epochs": 1, "split": null, "time_s": 14.31, "n_train": 36000, "n_test": 29600, "n_unseen": 0, "signers": 11, "peak_gb": 24.7}
+{"arm": "Ж0", "d": 256, "T": 128, "epochs": 3, "split": null, "time_s": 16.65, "n_train": 36000, "n_test": 29600, "n_unseen": 0, "signers": 11, "peak_gb": 24.6}
+{"arm": "Ж1", "d": 256, "T": 128, "epochs": 1, "split": null, "time_s": 14.55, "n_train": 36000, "n_test": 29600, "n_unseen": 0, "signers": 11, "peak_gb": 24.6}
+{"arm": "Ж1", "d": 256, "T": 128, "epochs": 3, "split": null, "time_s": 17.03, "n_train": 36000, "n_test": 29600, "n_unseen": 0, "signers": 11, "peak_gb": 24.7}
+{"arm": "В1", "d": 256, "T": 128, "epochs": 1, "split": 0, "time_s": 22.78, "n_train": 28798, "n_test": 23685, "n_unseen": 5915, "signers": 11, "peak_gb": 22.4}
+{"arm": "В1", "d": 256, "T": 128, "epochs": 3, "split": 0, "time_s": 24.98, "n_train": 28798, "n_test": 23685, "n_unseen": 5915, "signers": 11, "peak_gb": 22.5}
+{"arm": "В2", "d": 119, "T": 128, "epochs": 1, "split": 0, "time_s": 25.44, "n_train": 28798, "n_test": 23685, "n_unseen": 5915, "signers": 11, "peak_gb": 22.5}
+{"arm": "В2", "d": 119, "T": 128, "epochs": 3, "split": 0, "time_s": 30.6, "n_train": 28798, "n_test": 23685, "n_unseen": 5915, "signers": 11, "peak_gb": 22.5}

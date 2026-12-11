@@ -1,0 +1,26 @@
+{
+ "series": "K-proba",
+ "data": "synthetic",
+ "heads": "components",
+ "d": 64,
+ "lr": 0.003,
+ "epochs": 60,
+ "batch": null,
+ "sign_by": "rule",
+ "grid": {
+  "base": "В1",
+  "d": [
+   32,
+   64
+  ],
+  "lr": [
+   0.001,
+   0.003
+  ]
+ },
+ "arm": "В2",
+ "encoder": "channel",
+ "base": {
+  "encoder": "shared"
+ }
+}
