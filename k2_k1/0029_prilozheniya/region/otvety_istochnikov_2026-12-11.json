@@ -1,0 +1,1335 @@
+{
+ "measured": "11.12.2026 09:13–09:15 (UTC+05:00); повтор для неответивших 09:22",
+ "signature": "ref-check/1.0 (literature verification script)",
+ "note": "ответы адресов 94 работ региональной сверки на запрос с подписью скрипта; kind: страница, текст, pdf или снимок; final_host — узел после перенаправлений",
+ "total": 144,
+ "codes": {
+  "200": 134,
+  "202": 2,
+  "302": 2,
+  "403": 2,
+  "404": 1,
+  "503": 2,
+  "000": 1
+ },
+ "night": "ночью 11.12.2026 ответ 403 дали: cyberleninka.ru (r74, r75, r77), sciencedirect.com (r22), journal.umy.ac.id (r24); длина полученного содержания нулевая",
+ "answers": [
+  {
+   "rid": "r01",
+   "key": "Plavunov2026",
+   "kind": "страница",
+   "url": "https://journals.rudn.ru/linguistics/article/view/52496",
+   "code": "000",
+   "bytes": 0,
+   "final_host": "journals.rudn.ru",
+   "retry_code": "503",
+   "retry_bytes": 91
+  },
+  {
+   "rid": "r01",
+   "key": "Plavunov2026",
+   "kind": "текст",
+   "url": "https://journals.rudn.ru/linguistics/article/viewFile/52496/27593",
+   "code": "503",
+   "bytes": 91,
+   "final_host": "journals.rudn.ru",
+   "retry_code": "503",
+   "retry_bytes": 91
+  },
+  {
+   "rid": "r02",
+   "key": null,
+   "kind": "страница",
+   "url": "https://journals.rudn.ru/linguistics/article/view/52496",
+   "code": "200",
+   "bytes": 220109,
+   "final_host": "journals.rudn.ru"
+  },
+  {
+   "rid": "r02",
+   "key": null,
+   "kind": "текст",
+   "url": "https://journals.rudn.ru/linguistics/article/viewFile/52496/27593",
+   "code": "503",
+   "bytes": 91,
+   "final_host": "journals.rudn.ru",
+   "retry_code": "503",
+   "retry_bytes": 91
+  },
+  {
+   "rid": "r03",
+   "key": "Surovtsev2026b",
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.1109/icmew69720.2026.11720809",
+   "code": "200",
+   "bytes": 3948,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r04",
+   "key": "Artamonov2026",
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.1109/rusautocon69876.2026.11707481",
+   "code": "200",
+   "bytes": 4599,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r05",
+   "key": "Prikhodko2020",
+   "kind": "страница",
+   "url": "https://citation-needed.springer.com/v2/references/10.1007/978-3-030-65218-0_34?format=refman&flavour=citation",
+   "code": "200",
+   "bytes": 1520,
+   "final_host": "citation-needed.springer.com"
+  },
+  {
+   "rid": "r06",
+   "key": "Grif2018",
+   "kind": "страница",
+   "url": "http://web.archive.org/web/20240430085217/https://ieeexplore.ieee.org/document/8545086/",
+   "code": "200",
+   "bytes": 52981,
+   "final_host": "web.archive.org"
+  },
+  {
+   "rid": "r07",
+   "key": null,
+   "kind": "страница",
+   "url": "https://journals.nstu.ru/doklady/catalogue/contents/view_article?id=13104",
+   "code": "200",
+   "bytes": 38950,
+   "final_host": "journals.nstu.ru"
+  },
+  {
+   "rid": "r07",
+   "key": null,
+   "kind": "текст",
+   "url": "https://journals.nstu.ru/doklady/download_article?id=13104",
+   "code": "200",
+   "bytes": 677452,
+   "final_host": "journals.nstu.ru"
+  },
+  {
+   "rid": "r08",
+   "key": "Prihodko2016",
+   "kind": "страница",
+   "url": "http://web.archive.org/web/20250422053633/https://ieeexplore.ieee.org/document/7806403/",
+   "code": "200",
+   "bytes": 54794,
+   "final_host": "web.archive.org"
+  },
+  {
+   "rid": "r09",
+   "key": "Karpov2011",
+   "kind": "страница",
+   "url": "https://ia.spcras.ru/index.php/sp/article/view/1534",
+   "code": "200",
+   "bytes": 80160,
+   "final_host": "ia.spcras.ru"
+  },
+  {
+   "rid": "r09",
+   "key": "Karpov2011",
+   "kind": "текст",
+   "url": "https://ia.spcras.ru/index.php/sp/article/download/1534/1397",
+   "code": "200",
+   "bytes": 1197718,
+   "final_host": "ia.spcras.ru"
+  },
+  {
+   "rid": "r10",
+   "key": null,
+   "kind": "страница",
+   "url": "http://web.archive.org/web/20240911011917/https://elar.rsvpu.ru/handle/123456789/19881",
+   "code": "200",
+   "bytes": 36865,
+   "final_host": "web.archive.org"
+  },
+  {
+   "rid": "r10",
+   "key": null,
+   "kind": "текст",
+   "url": "http://web.archive.org/web/20240419024721/https://cyberleninka.ru/article/n/leksikograficheskoe-opisanie-russkogo-zhestovogo-yazyka-k-postanovke-problemy",
+   "code": "200",
+   "bytes": 110626,
+   "final_host": "web.archive.org"
+  },
+  {
+   "rid": "r11",
+   "key": null,
+   "kind": "страница",
+   "url": "https://rrlinguistics.ru/journal/annotation/3678/",
+   "code": "200",
+   "bytes": 47975,
+   "final_host": "rrlinguistics.ru"
+  },
+  {
+   "rid": "r11",
+   "key": null,
+   "kind": "текст",
+   "url": "https://rrlinguistics.ru/journal/article/3678/",
+   "code": "200",
+   "bytes": 130325,
+   "final_host": "rrlinguistics.ru"
+  },
+  {
+   "rid": "r12",
+   "key": "Wei2016",
+   "kind": "страница",
+   "url": "https://www.mdpi.com/1424-8220/16/4/556",
+   "code": "200",
+   "bytes": 615471,
+   "final_host": "mdpi.com"
+  },
+  {
+   "rid": "r13",
+   "key": "Li2012",
+   "kind": "страница",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22438511&rettype=abstract&retmode=text",
+   "code": "200",
+   "bytes": 1811,
+   "final_host": "eutils.ncbi.nlm.nih.gov"
+  },
+  {
+   "rid": "r14",
+   "key": "Cheng2015",
+   "kind": "страница",
+   "url": "https://www.mdpi.com/1424-8220/15/9/23303",
+   "code": "200",
+   "bytes": 569772,
+   "final_host": "mdpi.com"
+  },
+  {
+   "rid": "r15",
+   "key": "Kabykenov2026",
+   "kind": "страница",
+   "url": "https://vestnik.ku.edu.kz/jour/article/view/2565",
+   "code": "200",
+   "bytes": 104519,
+   "final_host": "vestnik.ku.edu.kz"
+  },
+  {
+   "rid": "r15",
+   "key": "Kabykenov2026",
+   "kind": "текст",
+   "url": "https://vestnik.ku.edu.kz/jour/article/viewFile/2565/953",
+   "code": "200",
+   "bytes": 451168,
+   "final_host": "vestnik.ku.edu.kz"
+  },
+  {
+   "rid": "r16",
+   "key": "Zhakanova2026",
+   "kind": "страница",
+   "url": "https://tech.vestnik.shakarim.kz/jour/article/view/2768",
+   "code": "200",
+   "bytes": 107620,
+   "final_host": "tech.vestnik.shakarim.kz"
+  },
+  {
+   "rid": "r16",
+   "key": "Zhakanova2026",
+   "kind": "текст",
+   "url": "https://tech.vestnik.shakarim.kz/jour/article/viewFile/2768/1027",
+   "code": "200",
+   "bytes": 1243412,
+   "final_host": "tech.vestnik.shakarim.kz"
+  },
+  {
+   "rid": "r17",
+   "key": null,
+   "kind": "страница",
+   "url": "https://nur.nu.edu.kz/handle/123456789/18966",
+   "code": "200",
+   "bytes": 469964,
+   "final_host": "nur.nu.edu.kz"
+  },
+  {
+   "rid": "r17",
+   "key": null,
+   "kind": "текст",
+   "url": "https://nur.nu.edu.kz/bitstreams/35f06f10-5c7a-44c8-9174-f20d1807ef8e/download",
+   "code": "200",
+   "bytes": 367237,
+   "final_host": "nur.nu.edu.kz"
+  },
+  {
+   "rid": "r18",
+   "key": null,
+   "kind": "страница",
+   "url": "https://nur.nu.edu.kz/handle/123456789/8886",
+   "code": "200",
+   "bytes": 471025,
+   "final_host": "nur.nu.edu.kz"
+  },
+  {
+   "rid": "r18",
+   "key": null,
+   "kind": "текст",
+   "url": "https://nur.nu.edu.kz/bitstreams/9ef0b977-2c24-4605-9e54-154208bcd966/download",
+   "code": "200",
+   "bytes": 367335,
+   "final_host": "nur.nu.edu.kz"
+  },
+  {
+   "rid": "r19",
+   "key": "Yerimbetova2026",
+   "kind": "страница",
+   "url": "https://www.mdpi.com/2313-433X/12/8/357",
+   "code": "200",
+   "bytes": 1494003,
+   "final_host": "mdpi.com"
+  },
+  {
+   "rid": "r20",
+   "key": "Berzhanova2026",
+   "kind": "страница",
+   "url": "https://www.mdpi.com/2414-4088/10/6/58",
+   "code": "200",
+   "bytes": 1179627,
+   "final_host": "mdpi.com"
+  },
+  {
+   "rid": "r21",
+   "key": "Yerimbetova2026b",
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.1109/ubmk71847.2026.11745225",
+   "code": "200",
+   "bytes": 5436,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r22",
+   "key": "Amangeldy2026b",
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.1016/j.sasc.2026.200527",
+   "code": "200",
+   "bytes": 19524,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r22",
+   "key": "Amangeldy2026b",
+   "kind": "текст",
+   "url": "https://www.sciencedirect.com/science/article/pii/S2772941926000906",
+   "code": "200",
+   "bytes": 185739,
+   "final_host": "sciencedirect.com"
+  },
+  {
+   "rid": "r23",
+   "key": "Buribayev2025",
+   "kind": "страница",
+   "url": "https://www.mdpi.com/2076-3417/15/10/5685",
+   "code": "200",
+   "bytes": 443191,
+   "final_host": "mdpi.com"
+  },
+  {
+   "rid": "r24",
+   "key": "Zholshiyeva2025",
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.18196/jrc.v6i1.23879",
+   "code": "200",
+   "bytes": 4217,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r24",
+   "key": "Zholshiyeva2025",
+   "kind": "текст",
+   "url": "https://journal.umy.ac.id/index.php/jrc/article/download/23879/11222",
+   "code": "403",
+   "bytes": 746161,
+   "final_host": "journal.umy.ac.id",
+   "retry_code": "403",
+   "retry_bytes": 746157
+  },
+  {
+   "rid": "r25",
+   "key": null,
+   "kind": "страница",
+   "url": "https://aclanthology.org/2022.acl-short.49/",
+   "code": "200",
+   "bytes": 44268,
+   "final_host": "aclanthology.org"
+  },
+  {
+   "rid": "r25",
+   "key": null,
+   "kind": "текст",
+   "url": "https://aclanthology.org/2022.acl-short.49.pdf",
+   "code": "200",
+   "bytes": 481458,
+   "final_host": "aclanthology.org"
+  },
+  {
+   "rid": "r26",
+   "key": "Sariyeva2026",
+   "kind": "страница",
+   "url": "https://link.springer.com/chapter/10.1007/978-3-032-31319-5_18",
+   "code": "200",
+   "bytes": 317376,
+   "final_host": "link.springer.com"
+  },
+  {
+   "rid": "r26",
+   "key": "Sariyeva2026",
+   "kind": "текст",
+   "url": "https://link.springer.com/content/pdf/10.1007/978-3-032-31319-5_18.pdf",
+   "code": "200",
+   "bytes": 1136513,
+   "final_host": "link.springer.com"
+  },
+  {
+   "rid": "r27",
+   "key": "Alishzade2026b",
+   "kind": "страница",
+   "url": "https://link.springer.com/chapter/10.1007/978-3-032-31319-5_28",
+   "code": "200",
+   "bytes": 338855,
+   "final_host": "link.springer.com"
+  },
+  {
+   "rid": "r27",
+   "key": "Alishzade2026b",
+   "kind": "текст",
+   "url": "https://link.springer.com/content/pdf/10.1007/978-3-032-31319-5_28.pdf",
+   "code": "200",
+   "bytes": 585778,
+   "final_host": "link.springer.com"
+  },
+  {
+   "rid": "r28",
+   "key": "Mustafazada2025",
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.1109/aict67988.2025.11268663",
+   "code": "200",
+   "bytes": 5868,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r29",
+   "key": "Hasanov2023",
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.1016/j.specom.2023.102960",
+   "code": "200",
+   "bytes": 16974,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r30",
+   "key": "Alishzade2025",
+   "kind": "страница",
+   "url": "https://arxiv.org/abs/2511.13126",
+   "code": "200",
+   "bytes": 42155,
+   "final_host": "arxiv.org"
+  },
+  {
+   "rid": "r30",
+   "key": "Alishzade2025",
+   "kind": "текст",
+   "url": "https://arxiv.org/pdf/2511.13126",
+   "code": "200",
+   "bytes": 577078,
+   "final_host": "arxiv.org"
+  },
+  {
+   "rid": "r31",
+   "key": "Grishyn2026",
+   "kind": "страница",
+   "url": "https://scinews.kpi.ua/article/view/352330",
+   "code": "200",
+   "bytes": 55661,
+   "final_host": "scinews.kpi.ua"
+  },
+  {
+   "rid": "r31",
+   "key": "Grishyn2026",
+   "kind": "текст",
+   "url": "https://scinews.kpi.ua/article/download/352330/350989",
+   "code": "200",
+   "bytes": 2150354,
+   "final_host": "scinews.kpi.ua"
+  },
+  {
+   "rid": "r32",
+   "key": null,
+   "kind": "страница",
+   "url": "https://zenodo.org/records/18274031",
+   "code": "200",
+   "bytes": 86817,
+   "final_host": "zenodo.org"
+  },
+  {
+   "rid": "r32",
+   "key": null,
+   "kind": "текст",
+   "url": "https://zenodo.org/api/records/18274031/files/A%20Formal%20Model%20of%20Alternative%20Letter%20Articulation%20for%20Cyrillic%20Graphemes.pdf/content",
+   "code": "200",
+   "bytes": 197243,
+   "final_host": "zenodo.org"
+  },
+  {
+   "rid": "r33",
+   "key": null,
+   "kind": "страница",
+   "url": "https://ceur-ws.org/Vol-2566/",
+   "code": "200",
+   "bytes": 8151,
+   "final_host": "ceur-ws.org"
+  },
+  {
+   "rid": "r33",
+   "key": null,
+   "kind": "текст",
+   "url": "https://ceur-ws.org/Vol-2566/MS-AMLV-2019-paper10-p002.pdf",
+   "code": "200",
+   "bytes": 6279372,
+   "final_host": "ceur-ws.org"
+  },
+  {
+   "rid": "r34",
+   "key": "Krak2016",
+   "kind": "страница",
+   "url": "https://ena.lpnu.ua/items/c97658a6-0974-43a9-9de8-2811d6e670bc",
+   "code": "200",
+   "bytes": 594249,
+   "final_host": "ena.lpnu.ua"
+  },
+  {
+   "rid": "r34",
+   "key": "Krak2016",
+   "kind": "текст",
+   "url": "https://ena.lpnu.ua/bitstreams/d92b62ae-a030-492e-9273-df7cd34c2675/download",
+   "code": "200",
+   "bytes": 972275,
+   "final_host": "ena.lpnu.ua"
+  },
+  {
+   "rid": "r35",
+   "key": "Kondratiuk2019",
+   "kind": "страница",
+   "url": "https://ceur-ws.org/Vol-2353/",
+   "code": "200",
+   "bytes": 36895,
+   "final_host": "ceur-ws.org"
+  },
+  {
+   "rid": "r35",
+   "key": "Kondratiuk2019",
+   "kind": "текст",
+   "url": "https://ceur-ws.org/Vol-2353/paper14.pdf",
+   "code": "200",
+   "bytes": 531942,
+   "final_host": "ceur-ws.org"
+  },
+  {
+   "rid": "r36",
+   "key": null,
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.1515/9783110622799-005",
+   "code": "200",
+   "bytes": 1941,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r37",
+   "key": "Kulbida2018",
+   "kind": "страница",
+   "url": "https://ojs.csnukr.in.ua/index.php/Exceptional_child/article/view/6",
+   "code": "200",
+   "bytes": 49525,
+   "final_host": "ojs.csnukr.in.ua"
+  },
+  {
+   "rid": "r37",
+   "key": "Kulbida2018",
+   "kind": "текст",
+   "url": "https://ojs.csnukr.in.ua/index.php/Exceptional_child/article/download/6/2",
+   "code": "200",
+   "bytes": 8346100,
+   "final_host": "ojs.csnukr.in.ua"
+  },
+  {
+   "rid": "r38",
+   "key": null,
+   "kind": "страница",
+   "url": "https://publications.hse.ru/en/articles/1170136989",
+   "code": "200",
+   "bytes": 163496,
+   "final_host": "publications.hse.ru"
+  },
+  {
+   "rid": "r38",
+   "key": null,
+   "kind": "текст",
+   "url": "https://doi.org/10.1109/ACCESS.2025.3627130",
+   "code": "202",
+   "bytes": 0,
+   "final_host": "ieeexplore.ieee.org",
+   "retry_code": "202",
+   "retry_bytes": 0
+  },
+  {
+   "rid": "r39",
+   "key": null,
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.1109/icdmw65004.2024.00124",
+   "code": "200",
+   "bytes": 6726,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r40",
+   "key": "Ryumin2023",
+   "kind": "страница",
+   "url": "https://isprs-archives.copernicus.org/articles/XLVIII-2-W3-2023/209/2023/",
+   "code": "200",
+   "bytes": 152471,
+   "final_host": "isprs-archives.copernicus.org"
+  },
+  {
+   "rid": "r40",
+   "key": "Ryumin2023",
+   "kind": "текст",
+   "url": "https://isprs-archives.copernicus.org/articles/XLVIII-2-W3-2023/209/2023/isprs-archives-XLVIII-2-W3-2023-209-2023.pdf",
+   "code": "200",
+   "bytes": 2508653,
+   "final_host": "isprs-archives.copernicus.org"
+  },
+  {
+   "rid": "r41",
+   "key": null,
+   "kind": "страница",
+   "url": "https://computeroptics.ru/eng/KO/Annot/KO47-2/470212e.html",
+   "code": "200",
+   "bytes": 55412,
+   "final_host": "computeroptics.ru"
+  },
+  {
+   "rid": "r41",
+   "key": null,
+   "kind": "текст",
+   "url": "https://computeroptics.ru/KO/PDF/KO47-2/470212.pdf",
+   "code": "200",
+   "bytes": 1132318,
+   "final_host": "computeroptics.ru"
+  },
+  {
+   "rid": "r42",
+   "key": null,
+   "kind": "страница",
+   "url": "https://ntv.ifmo.ru/en/article/23076/avtomaticheskiy_surdoperevod:_obzor_neyrosetevyh_metodov_raspoznavaniya_i_sinteza_zvuchaschey_i_zhestovoy_rechi.htm",
+   "code": "200",
+   "bytes": 62382,
+   "final_host": "ntv.ifmo.ru"
+  },
+  {
+   "rid": "r42",
+   "key": null,
+   "kind": "текст",
+   "url": "https://ntv.ifmo.ru/file/article/23076.pdf",
+   "code": "200",
+   "bytes": 531362,
+   "final_host": "ntv.ifmo.ru"
+  },
+  {
+   "rid": "r43",
+   "key": null,
+   "kind": "страница",
+   "url": "https://ntv.ifmo.ru/en/article/21271/povyshenie_effektivnosti_obrabotki_zhestovogo_yazyka_posredstvom_malokadrovogo_mashinnogo_obucheniya.htm",
+   "code": "200",
+   "bytes": 42204,
+   "final_host": "ntv.ifmo.ru"
+  },
+  {
+   "rid": "r43",
+   "key": null,
+   "kind": "текст",
+   "url": "https://ntv.ifmo.ru/file/article/21271.pdf",
+   "code": "200",
+   "bytes": 1410148,
+   "final_host": "ntv.ifmo.ru"
+  },
+  {
+   "rid": "r44",
+   "key": "Ryumin2019",
+   "kind": "страница",
+   "url": "https://isprs-archives.copernicus.org/articles/XLII-2-W12/179/2019/",
+   "code": "200",
+   "bytes": 154424,
+   "final_host": "isprs-archives.copernicus.org"
+  },
+  {
+   "rid": "r44",
+   "key": "Ryumin2019",
+   "kind": "текст",
+   "url": "https://isprs-archives.copernicus.org/articles/XLII-2-W12/179/2019/isprs-archives-XLII-2-W12-179-2019.pdf",
+   "code": "200",
+   "bytes": 4220245,
+   "final_host": "isprs-archives.copernicus.org"
+  },
+  {
+   "rid": "r45",
+   "key": "Elovoy2026",
+   "kind": "страница",
+   "url": "https://ru.jcyb.ru/nisii_tech/article/view/476",
+   "code": "200",
+   "bytes": 37479,
+   "final_host": "ru.jcyb.ru"
+  },
+  {
+   "rid": "r45",
+   "key": "Elovoy2026",
+   "kind": "текст",
+   "url": "https://ru.jcyb.ru/nisii_tech/article/download/476/328",
+   "code": "200",
+   "bytes": 264803,
+   "final_host": "ru.jcyb.ru"
+  },
+  {
+   "rid": "r46",
+   "key": "Ahmetshin2026",
+   "kind": "страница",
+   "url": "https://nbpublish.com/library_read_article.php?id=83153",
+   "code": "200",
+   "bytes": 180120,
+   "final_host": "nbpublish.com"
+  },
+  {
+   "rid": "r47",
+   "key": null,
+   "kind": "страница",
+   "url": "http://web.archive.org/web/20250418192959/http://www.ivdon.ru/ru/magazine/archive/n5y2024/9212",
+   "code": "200",
+   "bytes": 20318,
+   "final_host": "web.archive.org"
+  },
+  {
+   "rid": "r47",
+   "key": null,
+   "kind": "текст",
+   "url": "http://web.archive.org/web/20250427203853/http://www.ivdon.ru/uploads/article/pdf/IVD_2__5y24_Pechenov_Gulyaev.pdf_8877e51244.pdf",
+   "code": "200",
+   "bytes": 709119,
+   "final_host": "web.archive.org"
+  },
+  {
+   "rid": "r48",
+   "key": "Makarov2019",
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.1145/3316782.3316786",
+   "code": "200",
+   "bytes": 7247,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r49",
+   "key": "Ryumin2017",
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.1007/978-3-319-58703-5_7",
+   "code": "200",
+   "bytes": 15224,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r50",
+   "key": "Kayumov2024a",
+   "kind": "страница",
+   "url": "https://ijmrd.in/index.php/imjrd/article/view/1568",
+   "code": "200",
+   "bytes": 26661,
+   "final_host": "ijmrd.in"
+  },
+  {
+   "rid": "r51",
+   "key": "Kayumov2024b",
+   "kind": "страница",
+   "url": "https://innovativepublication.uz/index.php/jelsi/article/view/1345",
+   "code": "200",
+   "bytes": 32121,
+   "final_host": "innovativepublication.uz"
+  },
+  {
+   "rid": "r51",
+   "key": "Kayumov2024b",
+   "kind": "текст",
+   "url": "https://innovativepublication.uz/index.php/jelsi/article/download/1345/1171",
+   "code": "200",
+   "bytes": 742132,
+   "final_host": "innovativepublication.uz"
+  },
+  {
+   "rid": "r52",
+   "key": "Musaev2024",
+   "kind": "страница",
+   "url": "https://aipp.silverchair-cdn.com/article-minimal/3322799",
+   "code": "200",
+   "bytes": 70703,
+   "final_host": "aipp.silverchair-cdn.com"
+  },
+  {
+   "rid": "r53",
+   "key": "Seitnazarov2024",
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.1109/edm61683.2024.10615102",
+   "code": "200",
+   "bytes": 4130,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r54",
+   "key": "Urinov2024",
+   "kind": "страница",
+   "url": "https://zenodo.org/records/10867054",
+   "code": "200",
+   "bytes": 78735,
+   "final_host": "zenodo.org"
+  },
+  {
+   "rid": "r54",
+   "key": "Urinov2024",
+   "kind": "текст",
+   "url": "https://zenodo.org/api/records/10867054/files/_5_252_29-33_Urinov.pdf/content",
+   "code": "200",
+   "bytes": 1102056,
+   "final_host": "zenodo.org"
+  },
+  {
+   "rid": "r55",
+   "key": null,
+   "kind": "страница",
+   "url": "https://api.crossref.org/works/10.1109/imtic58887.2023.10178445",
+   "code": "200",
+   "bytes": 4814,
+   "final_host": "api.crossref.org"
+  },
+  {
+   "rid": "r56",
+   "key": null,
+   "kind": "страница",
+   "url": "https://www.tadqiqot.uz/index.php/art/article/view/5104",
+   "code": "200",
+   "bytes": 26589,
+   "final_host": "tadqiqot.uz"
+  },
+  {
+   "rid": "r56",
+   "key": null,
+   "kind": "текст",
+   "url": "https://zenodo.org/api/records/6642151/files/word-art-2022-3-4.pdf/content",
+   "code": "200",
+   "bytes": 453952,
+   "final_host": "zenodo.org"
+  },
+  {
+   "rid": "r57",
+   "key": null,
+   "kind": "страница",
+   "url": "https://zenodo.org/records/24088622",
+   "code": "200",
+   "bytes": 81668,
+   "final_host": "zenodo.org"
+  },
+  {
+   "rid": "r57",
+   "key": null,
+   "kind": "текст",
+   "url": "https://zenodo.org/api/records/24088622/files/138-140.pdf/content",
+   "code": "200",
+   "bytes": 240509,
+   "final_host": "zenodo.org"
+  },
+  {
+   "rid": "r58",
+   "key": "Nasriddinova2026",
+   "kind": "страница",
+   "url": "https://zenodo.org/records/24854304",
+   "code": "200",
+   "bytes": 66608,
+   "final_host": "zenodo.org"
+  },
+  {
+   "rid": "r58",
+   "key": "Nasriddinova2026",
+   "kind": "текст",
+   "url": "https://zenodo.org/api/records/24854304/files/113-116.pdf/content",
+   "code": "200",
+   "bytes": 455837,
+   "final_host": "zenodo.org"
+  },
+  {
+   "rid": "r59",
+   "key": null,
+   "kind": "страница",
+   "url": "https://inscience.uz/index.php/foreign-linguistics/article/view/6294",
+   "code": "200",
+   "bytes": 65823,
+   "final_host": "inscience.uz"
+  },
+  {
+   "rid": "r59",
+   "key": null,
+   "kind": "текст",
+   "url": "https://inscience.uz/index.php/foreign-linguistics/article/download/6294/6107",
+   "code": "200",
+   "bytes": 631881,
+   "final_host": "inscience.uz"
+  },
+  {
+   "rid": "r60",
+   "key": null,
+   "kind": "страница",
+   "url": "https://interpretationandresearches.uz/index.php/iar/article/view/1567",
+   "code": "200",
+   "bytes": 23886,
+   "final_host": "interpretationandresearches.uz"
+  },
+  {
+   "rid": "r61",
+   "key": null,
+   "kind": "страница",
+   "url": "https://www.mathnet.ru/rus/trspy424",
+   "code": "200",
+   "bytes": 24448,
+   "final_host": "mathnet.ru"
+  },
+  {
+   "rid": "r61",
+   "key": null,
+   "kind": "текст",
+   "url": "https://www.mathnet.ru/php/getFT.phtml?jrnid=trspy&paperid=424&what=fullt&option_lang=rus",
+   "code": "200",
+   "bytes": 1197718,
+   "final_host": "mathnet.ru"
+  },
+  {
+   "rid": "r62",
+   "key": null,
+   "kind": "страница",
+   "url": "https://search.rsl.ru/ru/record/01000954271",
+   "code": "200",
+   "bytes": 64551,
+   "final_host": "search.rsl.ru"
+  },
+  {
+   "rid": "r63",
+   "key": "Jovliyeva2026",
+   "kind": "страница",
+   "url": "https://multijournals.org/index.php/innovative/article/view/3973",
+   "code": "200",
+   "bytes": 96301,
+   "final_host": "multijournals.org"
+  },
+  {
+   "rid": "r63",
+   "key": "Jovliyeva2026",
+   "kind": "pdf",
+   "url": "https://multijournals.org/index.php/innovative/article/download/3973/4342",
+   "code": "200",
+   "bytes": 345212,
+   "final_host": "multijournals.org"
+  },
+  {
+   "rid": "r64",
+   "key": null,
+   "kind": "страница",
+   "url": "https://doi.org/10.47390/ydif-y2026v2i2/n07",
+   "code": "200",
+   "bytes": 44720,
+   "final_host": "konferensiyalar.com"
+  },
+  {
+   "rid": "r64",
+   "key": null,
+   "kind": "pdf",
+   "url": "https://konferensiyalar.com/index.php/yd/article/download/262/239",
+   "code": "200",
+   "bytes": 545853,
+   "final_host": "konferensiyalar.com"
+  },
+  {
+   "rid": "r65",
+   "key": "Yagafarov2026",
+   "kind": "страница",
+   "url": "https://doi.org/10.5281/zenodo.24648352",
+   "code": "200",
+   "bytes": 87153,
+   "final_host": "zenodo.org"
+  },
+  {
+   "rid": "r66",
+   "key": "Munirov2026",
+   "kind": "страница",
+   "url": "https://ijmrd.in/index.php/imjrd/article/view/5905/6758",
+   "code": "200",
+   "bytes": 3517,
+   "final_host": "ijmrd.in"
+  },
+  {
+   "rid": "r67",
+   "key": "Jalgasbaeva2026",
+   "kind": "страница",
+   "url": "https://doi.org/10.5281/zenodo.21082345",
+   "code": "200",
+   "bytes": 86488,
+   "final_host": "zenodo.org"
+  },
+  {
+   "rid": "r68",
+   "key": null,
+   "kind": "страница",
+   "url": "https://transportjournals.com/index.php/InnoTrans/article/view/237",
+   "code": "200",
+   "bytes": 37178,
+   "final_host": "transportjournals.com"
+  },
+  {
+   "rid": "r68",
+   "key": null,
+   "kind": "pdf",
+   "url": "https://transportjournals.com/index.php/InnoTrans/article/download/237/221",
+   "code": "200",
+   "bytes": 912127,
+   "final_host": "transportjournals.com"
+  },
+  {
+   "rid": "r69",
+   "key": "Juraev2025b",
+   "kind": "страница",
+   "url": "https://doi.org/10.62132/ijdt.v8i3.290",
+   "code": "200",
+   "bytes": 40328,
+   "final_host": "ijdt.uz"
+  },
+  {
+   "rid": "r69",
+   "key": "Juraev2025b",
+   "kind": "pdf",
+   "url": "https://ijdt.uz/index.php/ijdt/article/download/290/207",
+   "code": "404",
+   "bytes": 22,
+   "final_host": "ijdt.uz",
+   "retry_code": "404",
+   "retry_bytes": 22
+  },
+  {
+   "rid": "r70",
+   "key": "Abduraxmanova2025",
+   "kind": "страница",
+   "url": "https://webofjournals.com/index.php/1/article/view/5480",
+   "code": "200",
+   "bytes": 28774,
+   "final_host": "webofjournals.com"
+  },
+  {
+   "rid": "r71",
+   "key": null,
+   "kind": "страница",
+   "url": "https://doi.org/10.55640/eijmrms-05-07-04",
+   "code": "200",
+   "bytes": 3474,
+   "final_host": "eipublication.com"
+  },
+  {
+   "rid": "r72",
+   "key": null,
+   "kind": "страница",
+   "url": "https://doi.org/10.70102/afts.2025.1833.346",
+   "code": "200",
+   "bytes": 111298,
+   "final_host": "arhivzatehnickenauke.com"
+  },
+  {
+   "rid": "r72",
+   "key": null,
+   "kind": "pdf",
+   "url": "https://arhivzatehnickenauke.com/article/657/pdf/download",
+   "code": "200",
+   "bytes": 407308,
+   "final_host": "arhivzatehnickenauke.com"
+  },
+  {
+   "rid": "r73",
+   "key": "Kayumov2024c",
+   "kind": "страница",
+   "url": "https://eipublication.com/index.php/eijmrms/article/view/1885",
+   "code": "200",
+   "bytes": 34181,
+   "final_host": "eipublication.com"
+  },
+  {
+   "rid": "r73",
+   "key": "Kayumov2024c",
+   "kind": "pdf",
+   "url": "https://eipublication.com/index.php/eijmrms/citationstylelanguage/download/ris?submissionId=1885&amp;publicationId=1885",
+   "code": "200",
+   "bytes": 2404,
+   "final_host": "eipublication.com"
+  },
+  {
+   "rid": "r74",
+   "key": null,
+   "kind": "страница",
+   "url": "https://cyberleninka.ru/article/n/sovremennye-podhody-k-avtomatizatsii-razmetki-datasetov-russkih-zhestovyh-yazykov",
+   "code": "200",
+   "bytes": 72865,
+   "final_host": "cyberleninka.ru"
+  },
+  {
+   "rid": "r75",
+   "key": "Isaev2026",
+   "kind": "страница",
+   "url": "https://cyberleninka.ru/article/n/struktura-redaktora-slovarya-vizualnoy-modalnosti-russkogo-yazyka",
+   "code": "200",
+   "bytes": 120441,
+   "final_host": "cyberleninka.ru"
+  },
+  {
+   "rid": "r76",
+   "key": null,
+   "kind": "страница",
+   "url": "https://elib.bsu.by/handle/123456789/335881",
+   "code": "200",
+   "bytes": 37481,
+   "final_host": "elib.bsu.by"
+  },
+  {
+   "rid": "r77",
+   "key": null,
+   "kind": "страница",
+   "url": "https://cyberleninka.ru/article/n/razrabotka-tematicheskih-3d-slovarey-russkogo-zhestovogo-yazyka-dlya-lits-s-ogranichennymi-vozmozhnostyami-zdorovya-po-sluhu",
+   "code": "200",
+   "bytes": 124002,
+   "final_host": "cyberleninka.ru"
+  },
+  {
+   "rid": "r78",
+   "key": "Grif2017",
+   "kind": "страница",
+   "url": "https://doi.org/10.24143/2072-9502-2017-1-105-114",
+   "code": "302",
+   "bytes": 0,
+   "final_host": "vestnik.astu.org",
+   "retry_code": "302",
+   "retry_bytes": 0
+  },
+  {
+   "rid": "r79",
+   "key": null,
+   "kind": "страница",
+   "url": "https://doi.org/10.1109/aict50176.2020.9368720",
+   "code": "202",
+   "bytes": 0,
+   "final_host": "ieeexplore.ieee.org",
+   "retry_code": "202",
+   "retry_bytes": 0
+  },
+  {
+   "rid": "r80",
+   "key": "Grif2020",
+   "kind": "страница",
+   "url": "https://doi.org/10.1088/1742-6596/1661/1/012037",
+   "code": "200",
+   "bytes": 88142,
+   "final_host": "iopscience.iop.org"
+  },
+  {
+   "rid": "r81",
+   "key": null,
+   "kind": "страница",
+   "url": "https://doi.org/10.1088/1742-6596/1333/3/032023",
+   "code": "200",
+   "bytes": 89388,
+   "final_host": "iopscience.iop.org"
+  },
+  {
+   "rid": "r82",
+   "key": "Kagirov2022",
+   "kind": "страница",
+   "url": "https://doi.org/10.25205/1818-7935-2022-20-3-90-108",
+   "code": "200",
+   "bytes": 113357,
+   "final_host": "lingngu.elpub.ru"
+  },
+  {
+   "rid": "r82",
+   "key": "Kagirov2022",
+   "kind": "pdf",
+   "url": "https://lingngu.elpub.ru/jour/article/download/418/245",
+   "code": "200",
+   "bytes": 7131799,
+   "final_host": "lingngu.elpub.ru"
+  },
+  {
+   "rid": "r83",
+   "key": "Zaboli2021",
+   "kind": "страница",
+   "url": "https://doi.org/10.1007/978-981-16-1092-9_34",
+   "code": "200",
+   "bytes": 321824,
+   "final_host": "link.springer.com"
+  },
+  {
+   "rid": "r84",
+   "key": null,
+   "kind": "страница",
+   "url": "https://doi.org/10.1145/3316782.3316786",
+   "code": "403",
+   "bytes": 5349,
+   "final_host": "dl.acm.org",
+   "retry_code": "403",
+   "retry_bytes": 5349
+  },
+  {
+   "rid": "r85",
+   "key": null,
+   "kind": "страница",
+   "url": "https://doi.org/10.63317/3azsxoosxde5",
+   "code": "200",
+   "bytes": 268092,
+   "final_host": "lrec.elra.info"
+  },
+  {
+   "rid": "r86",
+   "key": "Mukushev2022",
+   "kind": "страница",
+   "url": "https://doi.org/10.1371/journal.pone.0273649",
+   "code": "200",
+   "bytes": 213639,
+   "final_host": "journals.plos.org"
+  },
+  {
+   "rid": "r86",
+   "key": "Mukushev2022",
+   "kind": "снимок",
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0273649",
+   "code": "200",
+   "bytes": 213639,
+   "final_host": "journals.plos.org"
+  },
+  {
+   "rid": "r87",
+   "key": null,
+   "kind": "страница",
+   "url": "https://doi.org/10.63317/4mebvh4fp43n",
+   "code": "200",
+   "bytes": 265954,
+   "final_host": "lrec.elra.info"
+  },
+  {
+   "rid": "r88",
+   "key": "Mukushev2020b",
+   "kind": "страница",
+   "url": "https://hdl.handle.net/11250/2738838",
+   "code": "200",
+   "bytes": 3305,
+   "final_host": "nva.sikt.no"
+  },
+  {
+   "rid": "r88",
+   "key": "Mukushev2020b",
+   "kind": "снимок",
+   "url": "https://aclanthology.org/2020.lrec-1.745.pdf",
+   "code": "200",
+   "bytes": 1328047,
+   "final_host": "aclanthology.org"
+  },
+  {
+   "rid": "r89",
+   "key": "Sultanova2021",
+   "kind": "страница",
+   "url": "http://nur.nu.edu.kz/handle/123456789/5465",
+   "code": "302",
+   "bytes": 0,
+   "final_host": "nur.nu.edu.kzhandle",
+   "retry_code": "302",
+   "retry_bytes": 0
+  },
+  {
+   "rid": "r89",
+   "key": "Sultanova2021",
+   "kind": "pdf",
+   "url": "https://nur.nu.edu.kz/bitstreams/e9b439ac-d1ff-470d-8d5b-c58698de7f25/download",
+   "code": "200",
+   "bytes": 365411,
+   "final_host": "nur.nu.edu.kz"
+  },
+  {
+   "rid": "r90",
+   "key": "Amangeldy2022",
+   "kind": "страница",
+   "url": "https://doi.org/10.3390/s22176621",
+   "code": "200",
+   "bytes": 604814,
+   "final_host": "mdpi.com"
+  },
+  {
+   "rid": "r91",
+   "key": "Mukushev2025",
+   "kind": "страница",
+   "url": "https://nur.nu.edu.kz/handle/123456789/10497",
+   "code": "200",
+   "bytes": 460060,
+   "final_host": "nur.nu.edu.kz"
+  },
+  {
+   "rid": "r91",
+   "key": "Mukushev2025",
+   "kind": "pdf",
+   "url": "https://nur.nu.edu.kz/bitstreams/06872011-7476-417d-ac3a-ee26d9c01021/download",
+   "code": "200",
+   "bytes": 367238,
+   "final_host": "nur.nu.edu.kz"
+  },
+  {
+   "rid": "r91",
+   "key": "Mukushev2025",
+   "kind": "снимок",
+   "url": "https://nur.nu.edu.kz/server/api/core/bitstreams/06872011-7476-417d-ac3a-ee26d9c01021/content",
+   "code": "200",
+   "bytes": 1518862,
+   "final_host": "nur.nu.edu.kz"
+  },
+  {
+   "rid": "r92",
+   "key": null,
+   "kind": "страница",
+   "url": "https://doi.org/10.3390/app15052808",
+   "code": "200",
+   "bytes": 470194,
+   "final_host": "mdpi.com"
+  },
+  {
+   "rid": "r93",
+   "key": null,
+   "kind": "страница",
+   "url": "https://doi.org/10.3390/technologies14050303",
+   "code": "200",
+   "bytes": 643211,
+   "final_host": "mdpi.com"
+  },
+  {
+   "rid": "r94",
+   "key": "Zhussupova2026",
+   "kind": "страница",
+   "url": "https://doi.org/10.3390/info17100969",
+   "code": "200",
+   "bytes": 541168,
+   "final_host": "mdpi.com"
+  },
+  {
+   "rid": "r94",
+   "key": "Zhussupova2026",
+   "kind": "снимок",
+   "url": "https://www.mdpi.com/2078-2489/17/10/969",
+   "code": "200",
+   "bytes": 541171,
+   "final_host": "mdpi.com"
+  }
+ ],
+ "later": "в 09:27 и 09:31 адрес journals.rudn.ru/linguistics/article/viewFile/52496/27593 ответил 200, текст получен"
+}
