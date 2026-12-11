@@ -1,0 +1,34 @@
+{
+ "series": "K4",
+ "data": "corpus",
+ "codes": "baza",
+ "base_version": "1.0",
+ "heads": "components",
+ "d": 64,
+ "lr": 0.003,
+ "epochs": 200,
+ "batch": 64,
+ "device": "cuda",
+ "primary": "comp.mean.bal_acc",
+ "missing_bins": [
+  0,
+  0.083
+ ],
+ "grid": {
+  "base": "Н0",
+  "d": [
+   64,
+   128
+  ],
+  "lr": [
+   0.001,
+   0.003
+  ]
+ },
+ "encoder": "channel",
+ "base": {
+  "encoder": "shared"
+ },
+ "arm": "Н0",
+ "max_gap": 0
+}
