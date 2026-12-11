@@ -1,0 +1,27 @@
+{
+ "series": "K8a",
+ "data": "asl_citizen",
+ "nabor": "../ext/asl_citizen/ASL_Citizen",
+ "tochki": "../ext/asl_citizen_tochki",
+ "encoder": "shared",
+ "d": 128,
+ "lr": 0.001,
+ "epochs": 200,
+ "batch": 256,
+ "device": "cuda",
+ "primary": "sign.top1",
+ "grid": {
+  "base": "Ж0",
+  "d": [
+   128,
+   256
+  ],
+  "lr": [
+   0.001,
+   0.003
+  ]
+ },
+ "arm": "Ж1",
+ "heads": "both",
+ "sign_by": "head"
+}

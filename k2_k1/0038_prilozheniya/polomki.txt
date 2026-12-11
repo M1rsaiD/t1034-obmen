@@ -1,0 +1,36 @@
+Намеренные поломки к письму 0038 (11.12.2026). Каждая вносилась в копию кода по одной; после неё запускались названные тесты.
+Тесты разметки: tests/test_razmetka.py -k "meeting_file or after_meeting"; тесты К8: tests/test_k8.py -k "select_then_choice or draft_plan".
+Итог: поломок 32, пойманы 32. Поломки 26–32 повторены на окончательном коде коммита cb57b56.
+
+1. razmetka.py | было: differ = lambda col: len({r[col] for r in mine}) > 1 | стало: differ = lambda col: len({r[col] for r in mine}) > 2 | поймана
+2. razmetka.py | было: (["N"] if apart or differ("N") else []) | стало: (["N"] if apart else []) | поймана
+3. razmetka.py | было: (["N"] if apart or differ("N") else []) | стало: (["N"] if differ("N") else []) | поймана
+4. razmetka.py | было: cell(n, col).value, cell(n, col).fill = None, MARK | стало: cell(n, col).fill = MARK | поймана
+5. razmetka.py | было: cell(n, col).value, cell(n, col).fill = None, MARK | стало: cell(n, col).value = None | поймана
+6. razmetka.py | было: mine = [d[u] for d in data] ⏎ | стало: mine = [rs[n - 2] for rs in rows] ⏎ | поймана
+7. razmetka.py | было: if out.exists(): ⏎ raise ValueError(f"файл для встречи уже есть и не переписывается: {out}") ⏎ | стало: (строки убраны) | поймана
+8. razmetka.py | было: if len(files) < 2 or any(len(d) != len(rs) for d, rs in zip(data, rows)) or | стало: if any(len(d) != len(rs) for d, rs in zip(data, rows)) or | поймана
+9. razmetka.py | было: if len(files) < 2 or any(len(d) != len(rs) for d, rs in zip(data, rows)) or | стало: if len(files) < 2 or | поймана
+10. razmetka.py | было: or len({frozenset(d) for d in data}) != 1: | стало: : | поймана
+11. razmetka.py | было: cell(n, "P").value = "+".join(codes) ⏎ | стало: (строки убраны) | поймана
+12. razmetka.py | было: if differ("Q"): ⏎ cell(n, "Q").value = " / ".join(dict.fromkeys(r["Q"] for r in mine if r["Q"])) ⏎ | стало: (строки убраны) | поймана
+13. razmetka.py | было: if differ("I"): ⏎ cell(n, "I").value = both("I") ⏎ | стало: (строки убраны) | поймана
+14. razmetka.py | было: "; ".join(notes + [both("O")] * bool(both("O"))) or None | стало: "; ".join(notes) or None | поймана
+15. razmetka.py | было: "; ".join(notes + [both("O")] * bool(both("O"))) or None | стало: both("O") or None | поймана
+16. razmetka.py | было: f"{c} «{r[col] or NONE}»" for c, r in zip(codes, mine) | стало: f"{c} «{r[col]}»" for c, r in zip(codes, mine) | поймана
+17. razmetka.py | было: f"Belgilash_{'+'.join(codes)}_v0.1.xlsx" | стало: f"Belgilash_vstrecha_v0.1.xlsx" | поймана
+18. razmetka.py | было: apart = [col for col in COMP_COL.values() if differ(col)] | стало: apart = [col for col in list(COMP_COL.values())[1:] if differ(col)] | поймана
+19. razmetka.py | было: units, split = units + 1, split + bool(apart) | стало: units, split = units + 1, split + len(apart) | поймана
+20. razmetka.py | было: if len(old) == 1 and r[col] not in old: | стало: if r[col] not in old: | поймана
+21. razmetka.py | было: if len(old) == 1 and r[col] not in old: | стало: if len(old) == 1 and r[col] in old: | поймана
+22. razmetka.py | было: for col in COMP_COL.values(): ⏎ old = {d[r["A"]][col] for d in was} | стало: for col in ("J",): ⏎ old = {d[r["A"]][col] for d in was} | поймана
+23. razmetka.py | было: old = {d[r["A"]][col] for d in was} | стало: old = {was[0][r["A"]][col]} | поймана
+24. razmetka.py | было: было «{min(old) or NONE}», стало «{r[col] or NONE}» | стало: было «{min(old)}», стало «{r[col] or NONE}» | поймана
+25. razmetka.py | было: check(f, read_ids(a.pilot), a.before) | стало: check(f, read_ids(a.pilot)) | поймана
+26. k8.py | было: s["best_epoch"] == s["config"]["epochs"] | стало: s["best_epoch"] != s["config"]["epochs"] | поймана
+27. k8.py | было: runs=sum(r["select"] in hit for r in runs.values()) | стало: runs=len(hit) | поймана
+28. k8.py | было: at_limit = dict(select=len(hit), | стало: at_limit = dict(select=len(sels), | поймана
+29. k8.py | было: runs=runs, at_limit=at_limit, | стало: runs=runs, | поймана
+30. k8.py | было: в том числе в {at_limit['runs']} из {len(runs)} | стало: в том числе в {at_limit['select']} из {len(runs)} | поймана
+31. configs/K8b/В2.json | было: "epochs": 200, | стало: "epochs": 60, | поймана
+32. k8.py | было: journals={n: sha(logs / n) for n in sels} | стало: journals={n: sha(logs / n) for n in list(sels)[:-1]} | поймана

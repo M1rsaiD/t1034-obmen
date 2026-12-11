@@ -1,0 +1,66 @@
+{
+ "series": "K8b",
+ "data": "asl_citizen",
+ "nabor": "../ext/asl_citizen/ASL_Citizen",
+ "tochki": "../ext/asl_citizen_tochki",
+ "encoder": "channel",
+ "d": 128,
+ "lr": 0.001,
+ "epochs": 200,
+ "batch": 256,
+ "device": "cuda",
+ "primary": "zero_shot.group.all.top1_unseen",
+ "splits": 3,
+ "grid": {
+  "base": "В1",
+  "d": [
+   128,
+   256
+  ],
+  "lr": [
+   0.001,
+   0.003
+  ]
+ },
+ "arm": "В2",
+ "heads": "components",
+ "base": {
+  "encoder": "shared"
+ },
+ "route": {
+  "tau": [
+   "l",
+   "o2",
+   "l2",
+   "m2",
+   "ok"
+  ],
+  "h": [
+   "h",
+   "ok"
+  ],
+  "h2": [
+   "h2",
+   "ok"
+  ],
+  "l": [
+   "l",
+   "ok"
+  ],
+  "m": [
+   "m",
+   "ok"
+  ],
+  "mu": [
+   "m",
+   "dh",
+   "do",
+   "o",
+   "ok"
+  ],
+  "rho": [
+   "m",
+   "ok"
+  ]
+ }
+}
