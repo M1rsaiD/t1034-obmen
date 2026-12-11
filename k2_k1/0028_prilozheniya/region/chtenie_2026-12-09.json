@@ -1,0 +1,305 @@
+{
+ "saved": "2026-12-11",
+ "note": "сокращённая копия списка региональной сверки: только названия работ в исходном порядке (62 прочитанные 09.12.2026, затем три группы прочитанных 11.12.2026); полные записи чтения остаются на лабораторном ПК",
+ "works": [
+  {
+   "title": "Artificial intelligence in Russian sign language recognition: Bridging sign phonology and translation systems (рус. название: Искусственный интеллект в распознавании русского жестового языка: от фонологии жеста к архитектуре системы перевода)"
+  },
+  {
+   "title": "Искусственный интеллект в распознавании русского жестового языка: от фонологии жеста к архитектуре системы перевода"
+  },
+  {
+   "title": "Automated Sign Language Tutor: A Dual-Language Real-Time Approach for RSL and ASL"
+  },
+  {
+   "title": "Comparison of Baseline CNN Models for Static Dactyl Recognition in American and Russian Sign Language"
+  },
+  {
+   "title": "Sign Language Recognition Based on Notations and Neural Networks"
+  },
+  {
+   "title": "Approach to the Sign Language Gesture Recognition Framework Based on HamNoSys Analysis"
+  },
+  {
+   "title": "Компьютерная модель русского жестового языка"
+  },
+  {
+   "title": "Approach to the analysis and synthesis of the sign language"
+  },
+  {
+   "title": "Формализация лексикона системы компьютерного синтеза языка жестов (англ.: Lexicon Formalization for a Computer System of Sign Language Synthesis)"
+  },
+  {
+   "title": "Лексикографическое описание русского жестового языка (к постановке проблемы)"
+  },
+  {
+   "title": "Техносемантика жеста: о возможностях использования пермской жестовой нотации в программно-генерируемых средах"
+  },
+  {
+   "title": "A Component-Based Vocabulary-Extensible Sign Language Gesture Recognition Framework"
+  },
+  {
+   "title": "A Sign-Component-Based Framework for Chinese Sign Language Recognition Using Accelerometer and sEMG Data"
+  },
+  {
+   "title": "A Novel Phonology- and Radical-Coded Chinese Sign Language Recognition Framework Using Accelerometer and Surface Electromyography Sensors"
+  },
+  {
+   "title": "KSL-EMO MULTIMODAL DATASET FOR EMOTION-AWARE KAZAKH SIGN LANGUAGE RECOGNITION"
+  },
+  {
+   "title": "DEVELOPMENT OF A MODEL OF KAZAKH SIGN LANGUAGE FOR CLOSED-SET PHRASE RECOGNITION AND TRAINING"
+  },
+  {
+   "title": "AI-Ym Mobile Application"
+  },
+  {
+   "title": "AI-YM: AI-BASED SOLUTIONS FOR KAZAKH-RUSSIAN SIGN LANGUAGE"
+  },
+  {
+   "title": "A Comprehensive Review of SLR Systems: Challenges, Datasets, and Unresolved Gaps"
+  },
+  {
+   "title": "A Comprehensive Review of Deep Learning Approaches for Video-Based Sign Language Recognition: Datasets, Challenges and Insights"
+  },
+  {
+   "title": "Attention-Enhanced 1D Convolutional Neural Network Transformer for Skeleton-Based Sign Language Recognition"
+  },
+  {
+   "title": "Evaluating early fusion and transformer-based models for sign language recognition using manual and non-manual features"
+  },
+  {
+   "title": "Enhancing Kazakh Sign Language Recognition with BiLSTM Using YOLO Keypoints and Optical Flow"
+  },
+  {
+   "title": "Design of QazSL Sign Language Recognition System for Physically Impaired Individuals"
+  },
+  {
+   "title": "WLASL-LEX: a Dataset for Recognising Phonological Properties in American Sign Language"
+  },
+  {
+   "title": "Real-Time Azerbaijani Sign Language Sentence Recognition: Comparative Evaluation of Cosine Retrieval and Seq2Seq Approaches"
+  },
+  {
+   "title": "A Community-Driven Dataset and Protocol for Azerbaijani Sign Language Recognition: Advancing Digital Inclusion Through Human-Centered AI"
+  },
+  {
+   "title": "Analysis of the Gesture Features in Crowdsourced Sign Language Dataset"
+  },
+  {
+   "title": "Development of a hybrid word recognition system and dataset for the Azerbaijani Sign Language dactyl alphabet"
+  },
+  {
+   "title": "A Comparative Analysis of Recurrent and Attention Architectures for Isolated Sign Language Recognition"
+  },
+  {
+   "title": "MACHINE LEARNING MODEL FOR RECOGNITION OF UKRAINIAN SIGN LANGUAGE HAND CONFIGURATIONS"
+  },
+  {
+   "title": "A Formal Model of Alternative Letter Articulation for Cyrillic Graphemes"
+  },
+  {
+   "title": "3D Reconstruction of 2D Sign Language Dictionaries"
+  },
+  {
+   "title": "Математичні методи та прикладні інформаційні технології моделювання, перекладу та навчання для української жестової мови"
+  },
+  {
+   "title": "Fingerspelling Alphabet 3D Modeling and Recognition Base on CNN Technology for Cross Platform Applications"
+  },
+  {
+   "title": "5 Tajik Sign Language in context"
+  },
+  {
+   "title": "Конфігурація як компонент жесту"
+  },
+  {
+   "title": "From Data to Signs: A Foundation Model for Multilingual Sign Language Recognition"
+  },
+  {
+   "title": "Video-based learning of sign languages: one pre-train to fit them all"
+  },
+  {
+   "title": "Cross-Language Transfer Learning Using Visual Information for Automatic Sign Gesture Recognition"
+  },
+  {
+   "title": "Modern automatic recognition technologies for visual communication tools (Современные технологии автоматического распознавания средств общения на основе визуальных данных)"
+  },
+  {
+   "title": "Automatic sign language translation: a review of neural network methods for recognition and synthesis of spoken and signed language (Автоматический сурдоперевод: обзор нейросетевых методов распознавания и синтеза звучащей и жестовой речи)"
+  },
+  {
+   "title": "Improving sign language processing via few-shot machine learning (Повышение эффективности обработки жестового языка посредством малокадрового машинного обучения)"
+  },
+  {
+   "title": "Automatic Detection and Recognition of 3D Manual Gestures for Human-Machine Interaction"
+  },
+  {
+   "title": "Нейросеть для распознавания русской жестовой азбуки (A Neural Network for the Russian Sign Language Recognition)"
+  },
+  {
+   "title": "Распознавание русской дактильной азбуки на Android-устройстве с локальным выполнением нейросетевой модели (Recognition of the Russian Dactyl Alphabet on Android Devices Using a Locally Executed Neural Network Model)"
+  },
+  {
+   "title": "Разработка моделей и методов распознания русской дактильной азбуки"
+  },
+  {
+   "title": "American and russian sign language dactyl recognition"
+  },
+  {
+   "title": "Towards Automatic Recognition of Sign Language Gestures Using Kinect 2.0"
+  },
+  {
+   "title": "DEVELOPMENT OF A SIGN LANGUAGE RECOGNITION MODEL FOR UZBEK WORDS USING DEEP LEARNING METHODS"
+  },
+  {
+   "title": "O‘ZBEK IMO-ISHORA TILIDA LOTIN ALIFBOSINI TANIB OLISHNING BARMOQ BO‘G‘IMI VA BILAK KOORDINATALARIDAN OLINGAN BURCHAK BELGILARI ASOSIDAGI MODELI"
+  },
+  {
+   "title": "Text processing technology in Uzbek speech to sign language translation systems"
+  },
+  {
+   "title": "Stages and Methods of Data Collection for Developing an Artificial Intelligence Model for Recognizing Letters of the Karakalpak Sign Language"
+  },
+  {
+   "title": "Oʻzbek ishora tili harflarini tanib olish algoritmi"
+  },
+  {
+   "title": "Advancement Of Sign Language Recognition Through Technology Using Python And OpenCV"
+  },
+  {
+   "title": "LINGUISTIC FEATURES OF SIGN LANGUAGE AUTOMATIZATION (рус. заглавие: Лингвистические особенности автоматизации жестового языка)"
+  },
+  {
+   "title": "SOURCES OF TERMINOLOGICAL FORMATION AND PATTERNS OF BORROWING IN UZBEK SIGN LANGUAGE"
+  },
+  {
+   "title": "THE TRANSMISSION OF CULTURAL INFORMATION THROUGH MANUAL AND NON-MANUAL COMPONENTS IN SIGN LANGUAGE"
+  },
+  {
+   "title": "O’zbekistonda surdo tarjimaning rivojlanish tarixi (History of sign language interpretation development in Uzbekistan)"
+  },
+  {
+   "title": "IMO-ISHORA NUTQINING O’ZBEKISTONDA QO’LLANISHI HAMDA KAR BOLALAR HAYOTIDAGI AHAMIYATI"
+  },
+  {
+   "title": "Формализация лексикона системы компьютерного синтеза языка жестов"
+  },
+  {
+   "title": "Изучаем жестовой язык: учебное пособие для студентов дефектологических факультетов высших педагогических учебных заведений"
+  }
+ ],
+ "notRead": [
+  {
+   "label": "УзЖЯ-1",
+   "works": [
+    {
+     "title": "A WEBCAM-BASED RECOGNITION SYSTEM FOR THE UZBEK FINGERSPELLING ALPHABET"
+    },
+    {
+     "title": "KOMPYUTERLI KO‘RISH TEXNOLOGIYALARI ASOSIDA IMO-ISHORA TILINI MATNGA O‘GIRISH TIZIMLARINI TADQIQ ETISH"
+    },
+    {
+     "title": "MEDIAPIPE VA GRAPH CONVOLUTIONAL NETWORKS (GCN) YORMIDA O'ZBEK IMO-ISHORA TILINI (UZSL) REAL VAQT REJIMIDA MATNGA VA OVOZGA TARJIMA QILISH"
+    },
+    {
+     "title": "REAL-TIME SIGN LANGUAGE TRANSLATION AND SENTENCE CONSTRUCTION USING AI: THE \"INCLUSION-BOT\" FRAMEWORK"
+    },
+    {
+     "title": "ARTIFICIAL INTELLIGENCE-BASED SOFTWARE FOR RECOGNIZING DYNAMIC GESTURES OF THE KARAKALPAK SIGN LANGUAGE IN INCLUSIVE EDUCATION"
+    },
+    {
+     "title": "РАСПОЗНАВАНИЕ IMO-ГЛОСС С ИСПОЛЬЗОВАНИЕМ ФОРМАЛЬНОЙ ГРАММАТИКИ И СЕМАНТИЧЕСКОГО СООТВЕТСТВИЯ: РАСПОЗНАВАНИЕ IMO-ГЛОСС С ИСПОЛЬЗОВАНИЕМ ФОРМАЛЬНОЙ ГРАММАТИКИ И СЕМАНТИЧЕСКОГО СООТВЕТСТВИЯ"
+    },
+    {
+     "title": "Технология подготовки набора данных на основе MediaPipe для перевода текста на узбекский жестовый язык"
+    },
+    {
+     "title": "SURDOWAY.UZ EDUCATIONAL PLATFORM AS A DIGITAL TOOL FOR TEACHING LATIN-BASED FINGERPRINT AND SIGN LANGUAGE"
+    },
+    {
+     "title": "Temporal Modeling and Real-Time Recognition Approaches in SLR Systems"
+    },
+    {
+     "title": "ADVANCING INCLUSIVE EDUCATION FOR CHILDREN WITH SPEECH AND HEARING IMPAIRMENTS THROUGH AI-DRIVEN INTERACTIVE PLATFORM"
+    },
+    {
+     "title": "UZBEK SIGN LANGUAGE CLASSIFIER BASED ON MACHINE LEARNING"
+    }
+   ]
+  },
+  {
+   "label": "РЖЯ-2",
+   "works": [
+    {
+     "title": "Современные подходы к автоматизации разметки датасетов русских жестовых языков"
+    },
+    {
+     "title": "Структура редактора словаря визуальной модальности русского языка"
+    },
+    {
+     "title": "Modeling a lexicographical entry for the dictionary of Russian Sign Language of a new type / Isaev M. G."
+    },
+    {
+     "title": "Разработка тематических 3D‑словарей русского жестового языка для лиц с ограниченными возможностями здоровья по слуху"
+    },
+    {
+     "title": "MULTIMEDIA SOFTWARE COMPLEX FOR CREATING THE DICTIONARY OF RUSSIAN SIGN LANGUAGE"
+    },
+    {
+     "title": "Multimedia technologies to teach Sign Language in a written form"
+    },
+    {
+     "title": "Gesture identification in testing mode in the integrated sign language training system"
+    },
+    {
+     "title": "Gesture localization in the test mode in the integral system of sign language training"
+    },
+    {
+     "title": "Russian Sign Language Database for Clinical Use: Data and Annotation Peculiarities"
+    },
+    {
+     "title": "Gesture Recognition in Sign Language Videos by Tracking the Position and Medial Representation of the Hand Shapes"
+    },
+    {
+     "title": "American and russian sign language dactyl recognition"
+    }
+   ]
+  },
+  {
+   "label": "КЖЯ-1",
+   "works": [
+    {
+     "title": "Crowdsourcing Kazakh-Russian Sign Language: FluentSigners-50"
+    },
+    {
+     "title": "FluentSigners-50: A signer independent benchmark dataset for sign language processing"
+    },
+    {
+     "title": "Retrospective of Kazakh-Russian Sign Language Corpus Formation"
+    },
+    {
+     "title": "Evaluation of Manual and Non-manual Components for Sign Language Recognition"
+    },
+    {
+     "title": "SUPERVISED AND WEAKLY-SUPERVISED CLASSIFICATION OF HANDSHAPES IN RUSSIAN SIGN LANGUAGE"
+    },
+    {
+     "title": "Sign Language Recognition Method Based on Palm Definition Model and Multiple Classification"
+    },
+    {
+     "title": "Towards Large-Vocabulary Kazakh Sign Language Processing: Corpus Collection, Semi-Automatic Annotation, Recognition, And Translation"
+    },
+    {
+     "title": "Creating a Parallel Corpus for the Kazakh Sign Language and Learning"
+    },
+    {
+     "title": "A Comparative Framework for Formal Representation Strategies in Sign Language Avatar Systems"
+    },
+    {
+     "title": "SurdoMed: A Morphology-Aware Lexical Mapping and Avatar Architecture for Kazakh Sign Language"
+    }
+   ]
+  }
+ ]
+}

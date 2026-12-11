@@ -1,0 +1,35 @@
+# Полные тексты для строк «Проверено по: текст» (ключ и адрес). Команда: node check.mjs fetch-list istochniki_tekstov.txt
+Sehyr2021 https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7977685/fullTextXML
+Lanza2026 https://aclanthology.org/2026.wslp-1.10.pdf
+Roh2024 http://www.lrec-conf.org/proceedings/lrec-coling-2024/signlang/pdf/2024.signlang-1.36.pdf
+Kezar2025 https://arxiv.org/pdf/2509.04745
+Mukushev2020 https://aclanthology.org/2020.signlang-1.27.pdf
+Tornay2020 https://publications.idiap.ch/downloads/reports/2019/Tornay_Idiap-RR-16-2019.pdf
+Carbo2025 https://aclanthology.org/2025.emnlp-main.1483.pdf
+Vandendriessche2026 http://www.lrec-conf.org/proceedings/lrec2026/workshops/signlang/pdf/2026.signlang-1.48.pdf
+Sarkar2026a https://arxiv.org/pdf/2608.10588
+Sarkar2026b https://arxiv.org/pdf/2611.16621
+Kezar2023a https://arxiv.org/pdf/2302.05759
+Granero2026 https://arxiv.org/pdf/2609.18772
+Cooper2017 https://www.jmlr.org/papers/volume13/cooper12a/cooper12a.pdf
+Bowden2004 https://ora.ox.ac.uk/objects/uuid:19d820c7-92d9-4b66-aeff-a0cc0fb915aa/files/sk06989642
+# региональная сверка 11.12.2026
+Plavunov2026 https://journals.rudn.ru/linguistics/article/viewFile/52496/27593
+Karpov2011 https://ia.spcras.ru/index.php/sp/article/download/1534/1397
+Wei2016 https://www.mdpi.com/1424-8220/16/4/556
+Kabykenov2026 https://vestnik.ku.edu.kz/jour/article/viewFile/2565/953
+Yerimbetova2026 https://www.mdpi.com/2313-433X/12/8/357
+Berzhanova2026 https://www.mdpi.com/2414-4088/10/6/58
+Alishzade2025 https://arxiv.org/pdf/2511.13126
+Grishyn2026 https://scinews.kpi.ua/article/download/352330/350989
+Kulbida2018 https://ojs.csnukr.in.ua/index.php/Exceptional_child/article/view/6,https://ojs.csnukr.in.ua/index.php/Exceptional_child/article/download/6/2
+Ryumin2023 https://isprs-archives.copernicus.org/articles/XLVIII-2-W3-2023/209/2023/isprs-archives-XLVIII-2-W3-2023-209-2023.pdf
+Ryumin2019 https://isprs-archives.copernicus.org/articles/XLII-2-W12/179/2019/isprs-archives-XLII-2-W12-179-2019.pdf
+Jovliyeva2026 https://multijournals.org/index.php/innovative/article/download/3973/4342
+Mukushev2022 https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0273649
+Mukushev2020b https://aclanthology.org/2020.lrec-1.745.pdf
+Mukushev2025 https://nur.nu.edu.kz/server/api/core/bitstreams/06872011-7476-417d-ac3a-ee26d9c01021/content
+Kagirov2022 https://lingngu.elpub.ru/jour/article/download/418/245
+Zhussupova2026 https://www.mdpi.com/2078-2489/17/10/969
+Cheng2015 https://www.mdpi.com/1424-8220/15/9/23303
+Sariyeva2026 https://link.springer.com/content/pdf/10.1007/978-3-032-31319-5_18.pdf
