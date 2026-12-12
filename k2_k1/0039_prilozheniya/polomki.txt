@@ -1,0 +1,18 @@
+Намеренные поломки к письму 0039 (12.12.2026). Каждая вносилась в копию кода по одной; после неё запускался тест:
+tests/test_razmetka.py -k "empty_second_hand". До первой поломки и после последней тот же тест на неизменённом коде проходит.
+Итог: поломок 14, пойманы 14.
+
+1. razmetka.py | тип: любой, кроме одноручного | было: kinds.get(r["E"]) == 5 and not r["G"] | стало: kinds.get(r["E"]) != 1 and not r["G"] | поймана
+2. razmetka.py | тип: одноручный вместо «другое» | было: kinds.get(r["E"]) == 5 and not r["G"] | стало: kinds.get(r["E"]) == 1 and not r["G"] | поймана
+3. razmetka.py | заполненная клетка тоже в списке | было: kinds.get(r["E"]) == 5 and not r["G"] and | стало: kinds.get(r["E"]) == 5 and | поймана
+4. razmetka.py | пустота клетки перевёрнута | было: kinds.get(r["E"]) == 5 and not r["G"] | стало: kinds.get(r["E"]) == 5 and r["G"] | поймана
+5. razmetka.py | совпавшая пустая клетка тоже в списке | было: for d in was if r["A"] in d}) > 1] | стало: for d in was if r["A"] in d}) >= 1] | поймана
+6. razmetka.py | нужно три разных значения | было: for d in was if r["A"] in d}) > 1] | стало: for d in was if r["A"] in d}) > 2] | поймана
+7. razmetka.py | нет защиты от единицы, которой нет у разметчиков | было: for d in was if r["A"] in d}) > 1] | стало: for d in was}) > 1] | поймана
+8. razmetka.py | типы читаются из другого столбца | было: kinds = {v: n for n, v in alphabet(xlsx)["E"]} # тип жеста: 5 — другое | стало: kinds = {v: n for n, v in alphabet(xlsx)["G"]} | поймана
+9. razmetka.py | предупреждение идёт в счёт ошибок | было: print(f"ошибок: {len(errs)}") | стало: print(f"ошибок: {len(errs) + sum(len(no_second_hand(f, a.before)) for f in a.files)}") | поймана
+10. razmetka.py | строка печатается и без таких единиц | было: if ask: | стало: if True: | поймана
+11. razmetka.py | сверка только с первым файлом разметчика | было: ask = no_second_hand(f, a.before) | стало: ask = no_second_hand(f, a.before[:1]) | поймана
+12. razmetka.py | нет слов для экспертов | было: подтвердите у экспертов: второй кисти нет") | стало: проверьте") | поймана
+13. razmetka.py | назван только первый идентификатор | было: {', '.join(ask)} | стало: {ask[0]} | поймана
+14. razmetka.py | число единиц неверное | было: единиц {len(ask)}: | стало: единиц {len(ask) + 1}: | поймана
